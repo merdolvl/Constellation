@@ -1,19 +1,27 @@
-# inside.sh - the part of vivid-arch (beside it) that runs in the Arch Linux container: pacman, makepkg and the AUR.
+# inside.sh - the part of stellar-arch (beside it) that runs in the Arch Linux container: pacman, makepkg and the AUR.
 #
-#   setup | install <pkg>... | aur <pkg> | remove <pkg>... | upgrade      as root (vivid-arch's administrator container)
+#   setup | install <pkg>... | aur <pkg> | remove <pkg>... | upgrade      as root (stellar-arch's administrator container)
 #   search <words> | list                                                 as any user
 #
 # AUR packages: their information comes from the AUR's RPC interface (aur.archlinux.org/rpc/v5), their build scripts
 # as snapshots (aur.archlinux.org/cgit/aur.git/snapshot/<base>.tar.gz). What a package needs is installed from Arch's
 # repositories when it is there, else built from the AUR first (and so on down); then makepkg builds the package as
-# the user vivid-build (makepkg refuses root) and pacman installs it. Source signatures the build script asks for
+# the user stellar-build (makepkg refuses root) and pacman installs it. Source signatures the build script asks for
 # (validpgpkeys) are checked with keys from keys.openpgp.org and keyserver.ubuntu.com.
 set -u
 AUR=https://aur.archlinux.org
 MIRROR='https://geo.mirror.pkgbuild.com/$repo/os/$arch'
-BUILDER=vivid-build
-BHOME=/var/lib/vivid-build
-LIST=/var/lib/vivid-arch/installed                 # what vivid-arch installed on request: <repo|aur> <name>
+BUILDER=stellar-build
+BHOME=/var/lib/stellar-build
+LIST=/var/lib/stellar-arch/installed                 # what stellar-arch installed on request: <repo|aur> <name>
+
+# a container from before the new names (December 2026): its list and the build user get the new names
+if [ "$(id -u)" = 0 ]; then
+    [ -e /var/lib/vivid-arch ] && [ ! -e "${LIST%/*}" ] && mv /var/lib/vivid-arch "${LIST%/*}"
+    if id vivid-build >/dev/null 2>&1 && ! id "$BUILDER" >/dev/null 2>&1; then
+        usermod -l "$BUILDER" -d "$BHOME" -m vivid-build && groupmod -n "$BUILDER" vivid-build
+    fi
+fi
 
 export MAKEFLAGS="-j$(nproc)"                     # makepkg: every core
 die() { echo "error: $*" >&2; exit 1; }
@@ -32,7 +40,7 @@ setup() {
     say "Bringing Arch Linux up to date and installing the tools to build AUR packages"
     # base-devel and git: makepkg; jq: reading the AUR's answers; mesa, vulkan-virtio: the GPU of the virtual machine
     # (virgl, Venus) for the programs; the DejaVu fonts, so programs have letters; Xwayland, the X server for the
-    # container's X programs (Steam): the Wayland bridge starts it through vivid-arch xwayland
+    # container's X programs (Steam): the Wayland bridge starts it through stellar-arch xwayland
     pac -Syu --needed base-devel git jq mesa vulkan-virtio ttf-dejavu xorg-xwayland || die "pacman could not update Arch Linux"
     id "$BUILDER" >/dev/null 2>&1 || useradd --system --create-home --home-dir "$BHOME" --shell /usr/bin/nologin "$BUILDER" ||
         die "the user $BUILDER could not be made"

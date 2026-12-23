@@ -1,7 +1,7 @@
-# StellarOS app manifest of a Linux app (docs/APPS.md): everything the App Center and vivid-run need.
-# Google Chrome is not in the package (Google's terms do not allow passing it on): when it is installed, vivapp takes
+# StellarOS app manifest of a Linux app (docs/APPS.md): everything the App Center and stellar-run need.
+# Google Chrome is not in the package (Google's terms do not allow passing it on): when it is installed, star takes
 # Google's own Linux package, the current stable version, from dl.google.com. Google's Debian repository index names the
-# file, its size and SHA-256 (read over HTTPS, the certificate checked); vivapp checks the download against it.
+# file, its size and SHA-256 (read over HTTPS, the certificate checked); star checks the download against it.
 
 # the package
 package=google-chrome

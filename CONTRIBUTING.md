@@ -123,7 +123,7 @@ In a `sources=` file of a system package the lines are the same without `downloa
 `pkg ...`, `take <name> <path>`.
 
 For now `star` downloads only from archive.archlinux.org, dl.google.com and repository.spotify.com: `SourceHosts` in
-StellarOS's `/etc/vivapp.conf`, which the kernel enforces too. A package that needs another server needs that server
+StellarOS's `/etc/star.conf`, which the kernel enforces too. A package that needs another server needs that server
 added to StellarOS first: open an issue.
 
 ## Trying it in StellarOS
@@ -135,7 +135,7 @@ python3 tools/build.py
 python3 -m http.server --directory _site --bind 127.0.0.1 8000
 ```
 
-In StellarOS, change these two lines in `/etc/vivapp.conf` (`sudo nano /etc/vivapp.conf`), then install your package:
+In StellarOS, change these two lines in `/etc/star.conf` (`sudo nano /etc/star.conf`), then install your package:
 
 ```ini
 AllowedHost = 10.0.2.2

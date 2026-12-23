@@ -1,6 +1,6 @@
-# StellarOS app manifest of a Linux app (docs/APPS.md): everything the App Center and vivid-run need.
+# StellarOS app manifest of a Linux app (docs/APPS.md): everything the App Center and stellar-run need.
 # Discord for Linux is a small official starter (updater_bootstrap): at the first start it downloads the Discord app
-# itself from Discord into ~/.config/discord and keeps it up to date from then on, as on any Linux system. vivapp takes
+# itself from Discord into ~/.config/discord and keeps it up to date from then on, as on any Linux system. star takes
 # the starter from Arch Linux's official package, pinned to its SHA-256 here, and the two libraries Discord needs
 # beyond linux-runtime.
 

@@ -1,7 +1,7 @@
-# StellarOS app manifest of a Linux app (docs/APPS.md): everything the App Center and vivid-run need.
-# Spotify is not in the package (Spotify's terms do not allow passing it on): when it is installed, vivapp takes
+# StellarOS app manifest of a Linux app (docs/APPS.md): everything the App Center and stellar-run need.
+# Spotify is not in the package (Spotify's terms do not allow passing it on): when it is installed, star takes
 # Spotify's own Linux package, the current version, from Spotify's Debian repository. Its index names the file, its size
-# and SHA-256 (read over HTTPS, the certificate checked); vivapp checks the download against it. The few libraries it
+# and SHA-256 (read over HTTPS, the certificate checked); star checks the download against it. The few libraries it
 # needs beyond linux-runtime (the tray icon's, libatomic) come from Arch Linux's archive, pinned to their SHA-256.
 
 # the package

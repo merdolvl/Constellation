@@ -1,52 +1,62 @@
 #!/usr/bin/bash
-# vivid-arch - Arch Linux in a container on StellarOS (roadmap 3.4c): programs from Arch Linux's repositories and from
-# the AUR, installed with pacman and makepkg into /var/lib/vivid-arch and started from there, each with its own icon on
+# stellar-arch - Arch Linux in a container on StellarOS (roadmap 3.4c): programs from Arch Linux's repositories and from
+# the AUR, installed with pacman and makepkg into /var/lib/stellar-arch and started from there, each with its own icon on
 # the desktop. The App Center's "Arch Linux" page runs it; it can also be typed in a terminal.
 #
-#   vivid-arch setup                 unpack Arch Linux (the first time) and bring it up to date        (administrator)
-#   vivid-arch install <pkg>...      install packages from Arch's repositories (core, extra, multilib)  (administrator)
-#   vivid-arch aur <pkg>             build and install a package from the AUR, with what it needs       (administrator)
-#   vivid-arch remove <pkg>...       remove packages and what only they needed                          (administrator)
-#   vivid-arch upgrade               everything to its newest version, AUR packages too                 (administrator)
-#   vivid-arch search <words>        packages of the repositories and the AUR: one line each, fields split by tabs:
+#   stellar-arch setup                 unpack Arch Linux (the first time) and bring it up to date        (administrator)
+#   stellar-arch install <pkg>...      install packages from Arch's repositories (core, extra, multilib)  (administrator)
+#   stellar-arch aur <pkg>             build and install a package from the AUR, with what it needs       (administrator)
+#   stellar-arch remove <pkg>...       remove packages and what only they needed                          (administrator)
+#   stellar-arch upgrade               everything to its newest version, AUR packages too                 (administrator)
+#   stellar-arch search <words>        packages of the repositories and the AUR: one line each, fields split by tabs:
 #                                    repo|aur, name, version, installed (0/1), votes, description
-#   vivid-arch list                  the packages installed with vivid-arch: source, name, version
-#   vivid-arch app <id>              start the program of an app made from a .desktop file (the desktop does this)
-#   vivid-arch run <program> [args]  start a program in the container as the calling user
-#   vivid-arch xwayland <args>       the container's Xwayland (the Wayland bridge starts it for X programs when StellarOS
+#   stellar-arch list                  the packages installed with stellar-arch: source, name, version
+#   stellar-arch app <id>              start the program of an app made from a .desktop file (the desktop does this)
+#   stellar-arch run <program> [args]  start a program in the container as the calling user
+#   stellar-arch xwayland <args>       the container's Xwayland (the Wayland bridge starts it for X programs when StellarOS
 #                                    has none of its own; it ends with the bridge)
 #
-# The container: bubblewrap shows /var/lib/vivid-arch as the root folder, with StellarOS's /dev, /proc, /tmp, /run, /home
+# The container: bubblewrap shows /var/lib/stellar-arch as the root folder, with StellarOS's /dev, /proc, /tmp, /run, /home
 # and /root, and its name servers. Programs run as their user, with the user's permissions; pacman, makepkg and the
-# AUR's build scripts run only for the administrator's commands, and makepkg as a user of its own (vivid-build), as
+# AUR's build scripts run only for the administrator's commands, and makepkg as a user of its own (stellar-build), as
 # Arch requires. What the AUR brings is not checked by anybody: the App Center says so before it installs from there.
 #
 # Each .desktop file in the container becomes a StellarOS app: /usr/share/applications/arch-<name>/app.vapp (docs/APPS.md)
-# that starts "vivid-arch app <name>" through vivid-run, so the App Center's permissions hold for it as for every
+# that starts "stellar-arch app <name>" through stellar-run, so the App Center's permissions hold for it as for every
 # Linux app.
 set -u
-A=/var/lib/vivid-arch
-LIB=/usr/lib/vivid-arch
+A=/var/lib/stellar-arch
+LIB=/usr/lib/stellar-arch
 BOOT=$LIB/archlinux-bootstrap.tar.zst
 APPS=/usr/share/applications
 
-die() { echo "vivid-arch: $*" >&2; exit 1; }
+die() { echo "stellar-arch: $*" >&2; exit 1; }
 me=$(id -u)
 need_root() { [ "$me" = 0 ] || die "this needs the administrator: run it with sudo, or from the App Center"; }
-ready() { [ -x "$A/usr/bin/pacman" ] && [ -f "$A/etc/vivid-arch-ready" ]; }
+# A container from before the new names (December 2026: /var/lib/vivid-arch) is taken over at the administrator's next
+# command, and its apps are made again with the new paths; until then everybody else uses it where it is.
+if [ ! -e "$A" ] && [ -d /var/lib/vivid-arch ]; then
+    if [ "$me" = 0 ]; then
+        mv /var/lib/vivid-arch "$A" && TAKEN_OVER=1
+        [ -f "$A/etc/vivid-arch-ready" ] && mv "$A/etc/vivid-arch-ready" "$A/etc/stellar-arch-ready"
+    else
+        A=/var/lib/vivid-arch
+    fi
+fi
+ready() { [ -x "$A/usr/bin/pacman" ] && { [ -f "$A/etc/stellar-arch-ready" ] || [ -f "$A/etc/vivid-arch-ready" ]; }; }
 
 # The user's folder for the container's files (its passwd, group): in the user's runtime folder, else (a user without a
 # session, switched to with su) in a folder of its own in /tmp.
 RUN=${XDG_RUNTIME_DIR:-/run/user/$me}
 if [ ! -d "$RUN" ] || [ ! -O "$RUN" ]; then
-    RUN=/tmp/vivid-arch-$me
+    RUN=/tmp/stellar-arch-$me
     mkdir -m 700 -p "$RUN" 2>/dev/null
     [ -d "$RUN" ] && [ ! -L "$RUN" ] && [ -O "$RUN" ] || die "no folder of my own for the container ($RUN)"
     export XDG_RUNTIME_DIR=$RUN                   # (programs keep their sockets and settings there, dconf, ...)
     unset DBUS_SESSION_BUS_ADDRESS                # (another user's bus)
 fi
 SESSION=$RUN                                      # (the session bus: session_bus)
-RUN=$RUN/vivid-arch
+RUN=$RUN/stellar-arch
 
 # The administrator's container: pacman and makepkg (inside.sh does the work). Its own /tmp and PID namespace; the
 # network and StellarOS's name servers.
@@ -106,7 +116,7 @@ session_bus() {
               --print-pid=3 3> "$RUN/dbus.pid" < /dev/null > /dev/null 2>&1 & )
         local i=0
         while [ ! -S "$sock" ] && [ $i -lt 50 ]; do sleep 0.1; i=$((i + 1)); done
-        [ -S "$sock" ] || { echo "vivid-arch: no session bus (dbus-daemon did not start)" >&2; return 0; }
+        [ -S "$sock" ] || { echo "stellar-arch: no session bus (dbus-daemon did not start)" >&2; return 0; }
     fi
     export DBUS_SESSION_BUS_ADDRESS=unix:path=$sock
 }
@@ -145,13 +155,13 @@ apps_sync() {
         fi
         mkdir -p "$dir"
         {
-            echo "# made by vivid-arch from the container's /usr/share/applications/$n.desktop"
+            echo "# made by stellar-arch from the container's /usr/share/applications/$n.desktop"
             echo "name=$(dkey Name "$f")"
             echo "description=$(dkey Comment "$f")"
             echo "category=$(category "$(dkey Categories "$f")")"
             echo "icon=$(icon_of "$(dkey Icon "$f")")"
             echo "wmclass=$(w=$(dkey StartupWMClass "$f"); echo "${w:-$n}")"
-            echo "linux=$LIB/vivid-arch app $n"
+            echo "linux=$LIB/stellar-arch app $n"
             echo "permissions=network microphone downloads files"
             echo "arch-desktop=$n"
         } > "$dir/app.vapp.new" && mv "$dir/app.vapp.new" "$dir/app.vapp"
@@ -190,9 +200,11 @@ setup() {
         mv "$A.part" "$A" || die "cannot move $A.part to $A"
     fi
     admin setup || die "setting up Arch Linux failed"
-    date > "$A/etc/vivid-arch-ready"
+    date > "$A/etc/stellar-arch-ready"
     apps_sync
 }
+
+[ "${TAKEN_OVER:-0}" = 1 ] && apps_sync
 
 case "${1:-}" in
     setup) setup ;;
@@ -202,10 +214,10 @@ case "${1:-}" in
         admin "$@"; rc=$?
         apps_sync
         exit $rc ;;
-    search) shift; ready || die "Arch Linux is not set up yet (vivid-arch setup)"; user /usr/bin/bash "$RUN/inside.sh" search "$@" ;;
+    search) shift; ready || die "Arch Linux is not set up yet (stellar-arch setup)"; user /usr/bin/bash "$RUN/inside.sh" search "$@" ;;
     list) ready || exit 0; user /usr/bin/bash "$RUN/inside.sh" list ;;
-    app) [ -n "${2:-}" ] || die "usage: vivid-arch app <id>"; ready || die "Arch Linux is not set up"; app "$2" ;;
-    run) shift; [ $# -gt 0 ] || die "usage: vivid-arch run <program> [arguments]"; ready || die "Arch Linux is not set up"
+    app) [ -n "${2:-}" ] || die "usage: stellar-arch app <id>"; ready || die "Arch Linux is not set up"; app "$2" ;;
+    run) shift; [ $# -gt 0 ] || die "usage: stellar-arch run <program> [arguments]"; ready || die "Arch Linux is not set up"
          session_bus; user "$@" ;;
     xwayland) shift; ready && [ -x "$A/usr/bin/Xwayland" ] || die "the container has no Xwayland"
               DIE_WITH_PARENT=1 user /usr/bin/Xwayland "$@" ;;

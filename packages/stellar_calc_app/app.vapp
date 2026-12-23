@@ -3,6 +3,6 @@ name=Calculator
 description=A pocket calculator: + - x /, percent, keyboard input
 name.de=Rechner
 description.de=Ein Taschenrechner: + - x /, Prozent, Eingabe über die Tastatur
-icon=/usr/share/applications/vivid_calc_app/icon.png
+icon=/usr/share/applications/stellar_calc_app/icon.png
 category=Utilities
 exec=calculator.elf

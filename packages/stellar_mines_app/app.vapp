@@ -3,6 +3,6 @@ name=Mines
 description=Find the mines without stepping on one - three board sizes
 name.de=Minen
 description.de=Finde die Minen, ohne auf eine zu treten - drei Spielfeldgrößen
-icon=/usr/share/applications/vivid_mines_app/icon.png
+icon=/usr/share/applications/stellar_mines_app/icon.png
 category=Games
 exec=mines.elf

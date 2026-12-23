@@ -15,12 +15,12 @@ program running on a server. GitHub builds the files from this repository whenev
 
 ## StellarOS's side
 
-`star`, the package manager, reads its servers from `/etc/vivapp.conf`:
+`star`, the package manager, reads its servers from `/etc/star.conf`:
 
 ```ini
 AllowedHost = merdolvl.github.io
 Server      = https://merdolvl.github.io/Constellation/native
-Fallback    = file:///usr/share/vivapp/repo
+Fallback    = file:///usr/share/star/repo
 ```
 
 - `sudo star -Sy` downloads the package list from `Server`, together with the icons that are new or changed. The App Center's "Refresh" button runs the same command, and so does every installation from the App Center.
@@ -64,7 +64,7 @@ The file starts with the line `VPK1`. Then come its entries:
 - `L <size> <path>` is a symbolic link, followed by its target.
 
 `E` ends the archive. The first entry is `.PKGINFO`, with the name and version. A recipe comes next, as `.SOURCES`:
-the downloads `star` makes when it installs the package. A copy of the recipe stays in `/usr/share/vivapp/sources/`, so
+the downloads `star` makes when it installs the package. A copy of the recipe stays in `/usr/share/star/sources/`, so
 that you can see where the files came from.
 
 ## How the website is built

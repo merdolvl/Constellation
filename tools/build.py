@@ -26,10 +26,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
 # What StellarOS knows. Keep it the same as in StellarOS:
-#   categories:   kCategoryNames in apps/vivid_appcenter_app/src/AppCenter.cpp
-#   permissions:  PermTitle in the same file (vivid-run reads the same names)
-#   source hosts: SOURCE_HOSTS in usr/programs/vivapp/vivapp.c (star refuses every other server for a recipe)
-#   limits:       the record fields of pkg_t and MAXPKG in vivapp.c
+#   categories:   kCategoryNames in apps/stellar_appcenter_app/src/AppCenter.cpp
+#   permissions:  PermTitle in the same file (stellar-run reads the same names)
+#   source hosts: SOURCE_HOSTS in usr/programs/star/star.c (star refuses every other server for a recipe)
+#   limits:       the record fields of pkg_t and MAXPKG in star.c
 CATEGORIES = ["Games", "Internet", "Multimedia", "Music", "Office", "System", "Utilities", "Graphics", "Development",
               "Education"]
 PERMISSIONS = {"network": "Internet and local network", "microphone": "Microphone",
@@ -38,9 +38,11 @@ SOURCE_HOSTS = ["archive.archlinux.org", "dl.google.com", "repository.spotify.co
 MAX_PACKAGES = 1024
 MAX_VPK = 95 * 1024 * 1024        # GitHub Pages serves files up to 100 MB
 MAX_ICON = 512 * 1024
-# places in the system a package must not write to (root/): the package manager's own files, accounts, the boot files
-PROTECTED = ("etc/vivapp.conf", "etc/passwd", "etc/shadow", "etc/group", "etc/sudoers", "var/lib/vivapp/",
-             "usr/bin/vivapp.elf", "boot/")
+# places in the system a package must not write to (root/): the package manager's own files, the accounts, the system's
+# settings, the boot files; under the new names and the names before December 2026 (vivapp, vivid-users, ...)
+PROTECTED = ("etc/star.conf", "var/lib/star/", "usr/bin/star.elf", "etc/stellar-users", "etc/stellaros.conf",
+             "etc/vivapp.conf", "var/lib/vivapp/", "usr/bin/vivapp.elf", "etc/vivid-users", "etc/vividos.conf",
+             "etc/passwd", "etc/shadow", "etc/group", "etc/sudoers", "boot/")
 
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_]{0,47}$")
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9+._-]{0,46}$")
@@ -139,7 +141,7 @@ def recipe_from_vapp(pid, lines):
 
 
 def check_recipe(where, text, probs):
-    """The lines star knows (recipe_parse in vivapp.c) and the servers it may fetch them from."""
+    """The lines star knows (recipe_parse in star.c) and the servers it may fetch them from."""
     names, hosts = set(), set()
     ntake = 0
     for raw in text.split("\n"):
@@ -246,7 +248,7 @@ def read_package(pkgdir, pid, probs):
     p.app = bool(vapp)
     p.exec = conf(vapp, "exec") if p.app else ""
     if linux:
-        p.exec = "app.vapp"                               # nothing to run in the folder: vivid-run reads the manifest
+        p.exec = "app.vapp"                               # nothing to run in the folder: stellar-run reads the manifest
     if p.app and not os.path.isfile(os.path.join(d, p.exec)) and conf(pconf, "build") == "ports":
         probs.note(where, "left out - its program is built elsewhere and is not in the folder")
         return None
@@ -277,8 +279,8 @@ def build_vpk(p):
     b += b"F %d .PKGINFO\n" % len(info) + info + b"\n"
     if p.recipe is not None:
         b += b"F %d .SOURCES\n" % len(p.recipe) + p.recipe + b"\n"
-        b += b"D usr/share/vivapp/sources\n"
-        b += b"F %d usr/share/vivapp/sources/%s\n" % (len(p.recipe), p.name.encode()) + p.recipe + b"\n"
+        b += b"D usr/share/star/sources\n"
+        b += b"F %d usr/share/star/sources/%s\n" % (len(p.recipe), p.name.encode()) + p.recipe + b"\n"
     if p.app:
         b += b"D usr/share/applications/%s\n" % p.id.encode()
         done_vapp = False

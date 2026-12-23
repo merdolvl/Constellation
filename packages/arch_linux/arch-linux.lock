@@ -1,10 +1,10 @@
 # arch-linux: Arch Linux's own bootstrap tree and the few programs that unpack it and build its container (roadmap
 # 3.4c). The bootstrap archive is pinned to its SHA-256 (its signature by an Arch Linux developer was checked when the
-# pin was made: pacman-key --verify); vivid-arch (packages/arch_linux/root/usr/lib/vivid-arch) unpacks it to
-# /var/lib/vivid-arch the first time, and pacman keeps the tree up to date from then on.
+# pin was made: pacman-key --verify); stellar-arch (packages/arch_linux/root/usr/lib/stellar-arch) unpacks it to
+# /var/lib/stellar-arch the first time, and pacman keeps the tree up to date from then on.
 version 2026.12.01-1
 url bootstrap https://archive.archlinux.org/iso/2026.12.01/archlinux-bootstrap-2026.12.01-x86_64.tar.zst 9aae9261f3cbbbec396f73ca0173834f0f451e33679ad753f1a80a0dec7eeb0c
-file bootstrap usr/lib/vivid-arch/archlinux-bootstrap.tar.zst
+file bootstrap usr/lib/stellar-arch/archlinux-bootstrap.tar.zst
 pkg bubblewrap 0.13.1-1 x86_64 f0efc4e02138b1b1f0719f37008da58b03213122d4881cfe949681fcbd72b36e
 take bubblewrap usr/bin/bwrap
 pkg tar 1.35-5 x86_64 e8a3baa1b4bd754442f92c1c25794b9225700f931e1d2c175bb2e7d9a28725e7

@@ -1,5 +1,5 @@
-# StellarOS app manifest of a Linux app (docs/APPS.md): everything the App Center and vivid-run need.
-# Chromium, the open-source browser behind Google Chrome, as Arch Linux builds it: when it is installed, vivapp takes the
+# StellarOS app manifest of a Linux app (docs/APPS.md): everything the App Center and stellar-run need.
+# Chromium, the open-source browser behind Google Chrome, as Arch Linux builds it: when it is installed, star takes the
 # official Arch package in the pinned version and the few libraries it needs beyond linux-runtime from
 # archive.archlinux.org, each checked against its SHA-256 here.
 
