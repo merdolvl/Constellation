@@ -1,0 +1,214 @@
+#!/usr/bin/bash
+# vivid-arch - Arch Linux in a container on StellarOS (roadmap 3.4c): programs from Arch Linux's repositories and from
+# the AUR, installed with pacman and makepkg into /var/lib/vivid-arch and started from there, each with its own icon on
+# the desktop. The App Center's "Arch Linux" page runs it; it can also be typed in a terminal.
+#
+#   vivid-arch setup                 unpack Arch Linux (the first time) and bring it up to date        (administrator)
+#   vivid-arch install <pkg>...      install packages from Arch's repositories (core, extra, multilib)  (administrator)
+#   vivid-arch aur <pkg>             build and install a package from the AUR, with what it needs       (administrator)
+#   vivid-arch remove <pkg>...       remove packages and what only they needed                          (administrator)
+#   vivid-arch upgrade               everything to its newest version, AUR packages too                 (administrator)
+#   vivid-arch search <words>        packages of the repositories and the AUR: one line each, fields split by tabs:
+#                                    repo|aur, name, version, installed (0/1), votes, description
+#   vivid-arch list                  the packages installed with vivid-arch: source, name, version
+#   vivid-arch app <id>              start the program of an app made from a .desktop file (the desktop does this)
+#   vivid-arch run <program> [args]  start a program in the container as the calling user
+#   vivid-arch xwayland <args>       the container's Xwayland (the Wayland bridge starts it for X programs when StellarOS
+#                                    has none of its own; it ends with the bridge)
+#
+# The container: bubblewrap shows /var/lib/vivid-arch as the root folder, with StellarOS's /dev, /proc, /tmp, /run, /home
+# and /root, and its name servers. Programs run as their user, with the user's permissions; pacman, makepkg and the
+# AUR's build scripts run only for the administrator's commands, and makepkg as a user of its own (vivid-build), as
+# Arch requires. What the AUR brings is not checked by anybody: the App Center says so before it installs from there.
+#
+# Each .desktop file in the container becomes a StellarOS app: /usr/share/applications/arch-<name>/app.vapp (docs/APPS.md)
+# that starts "vivid-arch app <name>" through vivid-run, so the App Center's permissions hold for it as for every
+# Linux app.
+set -u
+A=/var/lib/vivid-arch
+LIB=/usr/lib/vivid-arch
+BOOT=$LIB/archlinux-bootstrap.tar.zst
+APPS=/usr/share/applications
+
+die() { echo "vivid-arch: $*" >&2; exit 1; }
+me=$(id -u)
+need_root() { [ "$me" = 0 ] || die "this needs the administrator: run it with sudo, or from the App Center"; }
+ready() { [ -x "$A/usr/bin/pacman" ] && [ -f "$A/etc/vivid-arch-ready" ]; }
+
+# The user's folder for the container's files (its passwd, group): in the user's runtime folder, else (a user without a
+# session, switched to with su) in a folder of its own in /tmp.
+RUN=${XDG_RUNTIME_DIR:-/run/user/$me}
+if [ ! -d "$RUN" ] || [ ! -O "$RUN" ]; then
+    RUN=/tmp/vivid-arch-$me
+    mkdir -m 700 -p "$RUN" 2>/dev/null
+    [ -d "$RUN" ] && [ ! -L "$RUN" ] && [ -O "$RUN" ] || die "no folder of my own for the container ($RUN)"
+    export XDG_RUNTIME_DIR=$RUN                   # (programs keep their sockets and settings there, dconf, ...)
+    unset DBUS_SESSION_BUS_ADDRESS                # (another user's bus)
+fi
+SESSION=$RUN                                      # (the session bus: session_bus)
+RUN=$RUN/vivid-arch
+
+# The administrator's container: pacman and makepkg (inside.sh does the work). Its own /tmp and PID namespace; the
+# network and StellarOS's name servers.
+admin() {
+    # pacman's lock of a pacman that is gone (the machine went off while it ran): no pacman runs, so it is stale
+    if [ -e "$A/var/lib/pacman/db.lck" ] && ! grep -qx pacman /proc/[0-9]*/comm 2>/dev/null; then
+        echo ":: Removing the lock of a pacman that no longer runs"
+        rm -f "$A/var/lib/pacman/db.lck"
+    fi
+    /usr/bin/bwrap --bind "$A" / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /run \
+        --ro-bind /etc/resolv.conf /etc/resolv.conf --ro-bind "$LIB/inside.sh" /run/inside.sh \
+        --unshare-pid --die-with-parent \
+        /usr/bin/env -i PATH=/usr/local/bin:/usr/bin HOME=/root TERM=dumb LANG=C.UTF-8 \
+        /usr/bin/bash /run/inside.sh "$@"
+}
+
+# A user's container: StellarOS's folders, its users (passwd and group of the container with StellarOS's users added),
+# the desktop's sockets (Wayland, X, sound, D-Bus).
+user() {
+    local run=$RUN
+    mkdir -p "$run" || die "cannot make $run"
+    cat "$A/etc/passwd" > "$run/passwd"; cat "$A/etc/group" > "$run/group"; cat "$LIB/inside.sh" > "$run/inside.sh"
+    local f line a b id
+    for f in passwd group; do                      # StellarOS's entries whose id the container does not have
+        local -A have=()
+        while IFS=: read -r a b id _; do have[$id]=1; done < "$run/$f"
+        while IFS= read -r line; do
+            IFS=: read -r a b id _ <<< "$line"
+            [ -n "$id" ] && [ -z "${have[$id]:-}" ] && echo "$line" >> "$run/$f"
+        done < "/etc/$f"
+        unset have
+    done
+    local extra=()
+    [ -n "${DIE_WITH_PARENT:-}" ] && extra+=(--die-with-parent)
+    [ -d /root ] && [ "$me" = 0 ] && extra+=(--bind /root /root)
+    [ -d /mnt ] && extra+=(--bind /mnt /mnt)
+    exec /usr/bin/bwrap --bind "$A" / --dev-bind /dev /dev --bind /proc /proc --bind /tmp /tmp --bind /run /run \
+        --bind /home /home "${extra[@]}" --ro-bind /etc/resolv.conf /etc/resolv.conf \
+        --ro-bind "$run/passwd" /etc/passwd --ro-bind "$run/group" /etc/group \
+        --setenv DISPLAY :0 --setenv PATH /usr/local/bin:/usr/bin "$@"
+}
+
+# The user's D-Bus session bus, which programs expect as on every Linux desktop (Steam's runtime will not start
+# without one): the desktop's (StellarOS starts dbus-daemon when the Linux runtime is installed), else the container's
+# dbus-daemon for this user, in the same place, for this and later programs (as dbus-launch would start one).
+session_bus() {
+    local sock=$SESSION/bus pid
+    case "${DBUS_SESSION_BUS_ADDRESS:-}" in
+        unix:path=*) [ -S "${DBUS_SESSION_BUS_ADDRESS#unix:path=}" ] && [ "${DBUS_SESSION_BUS_ADDRESS#unix:path=}" != "$sock" ] && return 0 ;;
+    esac
+    mkdir -p "$RUN" || return 0
+    pid=$(cat "$RUN/dbus.pid" 2>/dev/null)
+    if ! { [ -S "$sock" ] && { [ -z "$pid" ] || grep -qx dbus-daemon "/proc/$pid/comm" 2>/dev/null; }; }; then
+        [ -x "$A/usr/bin/dbus-daemon" ] || return 0
+        rm -f "$sock" "$RUN/dbus.pid"
+        ( DIE_WITH_PARENT= user /usr/bin/dbus-daemon --session --address="unix:path=$sock" --nofork --nopidfile \
+              --print-pid=3 3> "$RUN/dbus.pid" < /dev/null > /dev/null 2>&1 & )
+        local i=0
+        while [ ! -S "$sock" ] && [ $i -lt 50 ]; do sleep 0.1; i=$((i + 1)); done
+        [ -S "$sock" ] || { echo "vivid-arch: no session bus (dbus-daemon did not start)" >&2; return 0; }
+    fi
+    export DBUS_SESSION_BUS_ADDRESS=unix:path=$sock
+}
+
+# ---- the desktop's apps ------------------------------------------------------------------------------------------------
+
+dkey() { sed -n "/^\[Desktop Entry\]/,/^\[/{s/^$1=//p}" "$2" | head -n 1; }   # a key of a .desktop file's main group
+
+category() {
+    case ";$1;" in
+        *";Game;"*) echo Games ;; *";AudioVideo;"*|*";Audio;"*|*";Video;"*) echo Music ;;
+        *";Network;"*|*";WebBrowser;"*) echo Internet ;; *";Graphics;"*) echo Graphics ;; *";Office;"*) echo Office ;;
+        *";Development;"*) echo Development ;; *";System;"*|*";Settings;"*) echo System ;; *) echo Utilities ;;
+    esac
+}
+
+icon_of() {           # the largest PNG of an icon name (or the file it names); nothing when there is none
+    local i=$1 s
+    case "$i" in /*) [ -f "$A$i" ] && case "$i" in *.png) echo "$A$i"; return ;; esac; i=$(basename "${i%.*}") ;; esac
+    for s in 512x512 256x256 192x192 128x128 96x96 64x64 48x48 32x32; do
+        [ -f "$A/usr/share/icons/hicolor/$s/apps/$i.png" ] && { echo "$A/usr/share/icons/hicolor/$s/apps/$i.png"; return; }
+    done
+    [ -f "$A/usr/share/pixmaps/$i.png" ] && echo "$A/usr/share/pixmaps/$i.png"
+}
+
+# Makes an app of every .desktop file the container has (and takes away those whose file went).
+apps_sync() {
+    local f n id dir
+    for f in "$A"/usr/share/applications/*.desktop; do
+        [ -f "$f" ] || continue
+        n=$(basename "$f" .desktop)
+        id=arch-$(echo "$n" | tr -c 'A-Za-z0-9._\n-' '_')
+        dir=$APPS/$id
+        if [ "$(dkey Type "$f")" != Application ] || [ "$(dkey NoDisplay "$f")" = true ] || [ -z "$(dkey Exec "$f")" ]; then
+            continue
+        fi
+        mkdir -p "$dir"
+        {
+            echo "# made by vivid-arch from the container's /usr/share/applications/$n.desktop"
+            echo "name=$(dkey Name "$f")"
+            echo "description=$(dkey Comment "$f")"
+            echo "category=$(category "$(dkey Categories "$f")")"
+            echo "icon=$(icon_of "$(dkey Icon "$f")")"
+            echo "wmclass=$(w=$(dkey StartupWMClass "$f"); echo "${w:-$n}")"
+            echo "linux=$LIB/vivid-arch app $n"
+            echo "permissions=network microphone downloads files"
+            echo "arch-desktop=$n"
+        } > "$dir/app.vapp.new" && mv "$dir/app.vapp.new" "$dir/app.vapp"
+    done
+    for dir in "$APPS"/arch-*; do
+        [ -f "$dir/app.vapp" ] || continue
+        n=$(sed -n 's/^arch-desktop=//p' "$dir/app.vapp")
+        [ -n "$n" ] && [ ! -f "$A/usr/share/applications/$n.desktop" ] || continue
+        rm -f "$dir/app.vapp" && rmdir "$dir" 2>/dev/null
+        echo ":: The app $(basename "$dir") is gone (its program was removed)"
+    done
+    return 0
+}
+
+app() {                # the Exec line of the .desktop file, without the field codes (%U, %f, ...)
+    local f=$A/usr/share/applications/$1.desktop
+    [ -f "$f" ] || die "no app $1 in Arch Linux"
+    local exec
+    exec=$(dkey Exec "$f" | sed 's/ *%[fFuUdDnNickvm]//g; s/%%/%/g')
+    eval "set -- $exec"
+    session_bus
+    user "$@"
+}
+
+# ---- the commands ------------------------------------------------------------------------------------------------------
+
+setup() {
+    need_root
+    if [ ! -x "$A/usr/bin/pacman" ]; then
+        [ -f "$BOOT" ] || die "$BOOT is missing (install the package arch-linux)"
+        echo ":: Unpacking Arch Linux into $A ..."
+        mkdir -p "$A.part" || die "cannot make $A.part"
+        /usr/bin/tar --use-compress-program=/usr/bin/zstd -xpf "$BOOT" -C "$A.part" --strip-components 1 --numeric-owner \
+            --exclude 'root.x86_64/dev/*' 2>/dev/null || die "unpacking $BOOT failed"
+        [ ! -e "$A" ] || die "$A is in the way"
+        mv "$A.part" "$A" || die "cannot move $A.part to $A"
+    fi
+    admin setup || die "setting up Arch Linux failed"
+    date > "$A/etc/vivid-arch-ready"
+    apps_sync
+}
+
+case "${1:-}" in
+    setup) setup ;;
+    install|aur|remove|upgrade)
+        need_root
+        ready || setup
+        admin "$@"; rc=$?
+        apps_sync
+        exit $rc ;;
+    search) shift; ready || die "Arch Linux is not set up yet (vivid-arch setup)"; user /usr/bin/bash "$RUN/inside.sh" search "$@" ;;
+    list) ready || exit 0; user /usr/bin/bash "$RUN/inside.sh" list ;;
+    app) [ -n "${2:-}" ] || die "usage: vivid-arch app <id>"; ready || die "Arch Linux is not set up"; app "$2" ;;
+    run) shift; [ $# -gt 0 ] || die "usage: vivid-arch run <program> [arguments]"; ready || die "Arch Linux is not set up"
+         session_bus; user "$@" ;;
+    xwayland) shift; ready && [ -x "$A/usr/bin/Xwayland" ] || die "the container has no Xwayland"
+              DIE_WITH_PARENT=1 user /usr/bin/Xwayland "$@" ;;
+    apps) need_root; apps_sync ;;
+    *) sed -n '2,20s/^# \{0,1\}//p' "$0"; exit 1 ;;
+esac

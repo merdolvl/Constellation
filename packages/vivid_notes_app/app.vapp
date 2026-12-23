@@ -1,0 +1,9 @@
+# StellarOS app manifest (package "notes" of the App Center)
+name=Notes
+description=Quick notes that save themselves (in ~/Documents/Notes)
+name.de=Notizen
+description.de=Schnelle Notizen, die sich selbst speichern (in ~/Documents/Notes)
+icon=/usr/share/applications/vivid_notes_app/icon.png
+category=Office
+exec=notes.elf
+singleton=true

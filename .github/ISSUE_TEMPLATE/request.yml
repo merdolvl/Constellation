@@ -1,0 +1,15 @@
+name: Wish for a package
+description: An app you would like in Constellation.
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: Its name and website.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Where its files could come from
+      description: An official Linux package (Arch Linux, a vendor's .deb or download), or its source code.

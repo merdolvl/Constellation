@@ -1,0 +1,35 @@
+# StellarOS app manifest of a Linux app (docs/APPS.md): everything the App Center and vivid-run need.
+# Google Chrome is not in the package (Google's terms do not allow passing it on): when it is installed, vivapp takes
+# Google's own Linux package, the current stable version, from dl.google.com. Google's Debian repository index names the
+# file, its size and SHA-256 (read over HTTPS, the certificate checked); vivapp checks the download against it.
+
+# the package
+package=google-chrome
+version=stable-5
+depends=linux-runtime gpu-drivers
+summary=Google's web browser, downloaded from Google when you install it (about 150 MB). With its sandbox
+
+# the app
+name=Google Chrome
+description=Web browser by Google
+category=Internet
+# the app id its windows have (Wayland app_id): the taskbar puts them under this app
+wmclass=google-chrome
+# web links, and the web pages and PDF documents it shows (Settings > Default Apps)
+urls=http https
+opens=html htm xhtml pdf
+icon=/opt/google/chrome/product_logo_128.png
+# a window on the desktop through the Wayland bridge; drawn with the GPU (gpu-drivers, /dev/dri) when the machine
+# has one, else in software. Chrome refuses its own
+# sandbox (namespaces, seccomp-BPF; roadmap 1.8) to root, as on any Linux system: for the administrator it runs without.
+# The first start shows Google's terms and welcome dialog, as on any Linux system.
+linux=/opt/google/chrome/chrome --ozone-platform=wayland
+linux-root-args=--no-sandbox
+
+# what it may do (the user can switch each off in the App Center)
+permissions=network microphone downloads
+data=.config/google-chrome .cache/google-chrome .pki
+
+# the vendor's files
+download=deb google-chrome-stable https://dl.google.com/linux/chrome/deb dists/stable/main/binary-amd64/Packages google-chrome-stable
+take=google-chrome-stable opt/google/chrome

@@ -1,0 +1,74 @@
+# StellarOS app manifest of a Linux app (docs/APPS.md): everything the App Center and vivid-run need.
+# Chromium, the open-source browser behind Google Chrome, as Arch Linux builds it: when it is installed, vivapp takes the
+# official Arch package in the pinned version and the few libraries it needs beyond linux-runtime from
+# archive.archlinux.org, each checked against its SHA-256 here.
+
+# the package
+package=chromium
+version=157.0.8103.78-1.2
+depends=linux-runtime gpu-drivers
+summary=The open-source web browser behind Google Chrome, from Arch Linux (about 160 MB to download). With its sandbox
+
+# the app
+name=Chromium
+description=Open-source web browser
+category=Internet
+# the app id its windows have (Wayland app_id): the taskbar puts them under this app
+wmclass=chromium-browser
+# web links, and the web pages and PDF documents it shows (Settings > Default Apps)
+urls=http https
+opens=html htm xhtml pdf
+icon=/usr/share/icons/hicolor/128x128/apps/chromium.png
+# a window on the desktop through the Wayland bridge; drawn with the GPU (gpu-drivers, /dev/dri) when the machine
+# has one, else in software. Chromium refuses its own
+# sandbox (namespaces, seccomp-BPF; roadmap 1.8) to root, as on any Linux system: for the administrator it runs without.
+linux=/usr/lib/chromium/chromium --ozone-platform=wayland
+linux-root-args=--no-sandbox
+
+# what it may do (the user can switch each off in the App Center): web pages, sound recording for calls, saving
+# downloads; its profile, cache and certificate store are its own folders in the home folder
+permissions=network microphone downloads
+data=.config/chromium .cache/chromium .pki
+
+# the vendor's files (found with ldd on its programs)
+download=pkg chromium 157.0.8103.78-1 x86_64 2a903b9f358ba3c535b50638c31546a45070b318fd46df1aa0d4d7b68bc610d1
+download=pkg dav1d 1.5.4-1 x86_64 cf991c63dc289cbe61f7f5d0fd395be2dd75ebda2bd2a4e886b2cd11b8f2795d
+download=pkg double-conversion 3.4.0-1 x86_64 37a22e79d8725fff6a2ca36342bec4c5b64027944cfaba8bfea448c426fe98e8
+download=pkg harfbuzz 15.1.0-1 x86_64 ea4e65751012d77756717e76dbe0a97245ee9a0d87b9475b1d8ff7a16007ae65
+download=pkg highway 1.4.0-1 x86_64 1695affe5d6174380504a42b0808b1ca638e95b265fa15bc80e6d6e9875ba993
+download=pkg libjpeg-turbo 3.2.1-1 x86_64 b0e3dc653a4457257633ded3f06267469c89d0b82aa14aa59fa01a0a38554b88
+download=pkg libwebp 1.6.0-2 x86_64 a80e7edd3ddd27c6fd8cd83d0bd98d46b3f0279b7ee01f5baeded0d6f26f8975
+download=pkg libxslt 1.1.45-2 x86_64 05777116162528f360cf50c411c232176f64dc856c2199f6eb5199af77362c6a
+download=pkg minizip 1:1.4-1 x86_64 3554d5234b053186f72205a9829ceaff6aa014d39db2e5eca4530087d71836e9
+download=pkg openh264 2.7.0-1 x86_64 c0635a401aada4bc8d2811241c649ed114b834193fe51759c43af12a9c9cebac
+download=pkg simdutf 9.2.2-1 x86_64 68d5e2e7795e9036ce2f4a8855e3927c701fa365d6b552f55b0ebad5cd4e1150
+take=chromium usr/lib/chromium
+take=chromium usr/share/icons/hicolor/128x128/apps/chromium.png
+take=dav1d usr/lib/libdav1d.so.7
+take=dav1d usr/lib/libdav1d.so.7.0.0
+take=double-conversion usr/lib/libdouble-conversion.so.3
+take=double-conversion usr/lib/libdouble-conversion.so.3.4.0
+take=harfbuzz usr/lib/libharfbuzz-subset.so.0
+take=harfbuzz usr/lib/libharfbuzz-subset.so.0.61510.0
+take=highway usr/lib/libhwy.so.1
+take=highway usr/lib/libhwy.so.1.4.0
+take=libjpeg-turbo usr/lib/libjpeg.so.8
+take=libjpeg-turbo usr/lib/libjpeg.so.8.3.2
+take=libwebp usr/lib/libsharpyuv.so.0
+take=libwebp usr/lib/libsharpyuv.so.0.1.2
+take=libwebp usr/lib/libwebp.so.7
+take=libwebp usr/lib/libwebp.so.7.2.0
+take=libwebp usr/lib/libwebpdemux.so.2
+take=libwebp usr/lib/libwebpdemux.so.2.0.17
+take=libwebp usr/lib/libwebpmux.so.3
+take=libwebp usr/lib/libwebpmux.so.3.1.2
+take=libxslt usr/lib/libxslt.so.1
+take=libxslt usr/lib/libxslt.so.1.1.45
+take=libxslt usr/lib/libexslt.so.0
+take=libxslt usr/lib/libexslt.so.0.8.25
+take=minizip usr/lib/libminizip.so.1
+take=minizip usr/lib/libminizip.so.1.0.0
+take=openh264 usr/lib/libopenh264.so.8
+take=openh264 usr/lib/libopenh264.so.2.7.0
+take=simdutf usr/lib/libsimdutf.so.36
+take=simdutf usr/lib/libsimdutf.so.36.0.0

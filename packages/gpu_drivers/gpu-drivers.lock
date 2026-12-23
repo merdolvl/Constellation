@@ -1,0 +1,95 @@
+# gpu-drivers: Mesa (OpenGL, EGL, GBM; Vulkan through Venus) for the GPU of the virtual machine and the software fallback,
+# from official Arch Linux packages in pinned versions (tools/linux/runtime.py lock-gpu wrote this on 2026-11-28)
+version 26.3.1-3-2
+pkg libdecor 0.2.5-1 x86_64 79fb92af5bf5358da4dc418fc784554284c09cdf4e8aa2cdc95197752d1df115
+pkg libdisplay-info 0.3.0-1 x86_64 07ab1479ec5e70aea174e2d0e340bd9364b507ed74f2df3bfd51b3c6f40e5787
+pkg libdrm 2.4.134-1 x86_64 29d101f13d219d01ee4aae25e8f84026e0740d747d56c37ea5573c4618e7df04
+pkg libedit 20260512_3.1-1 x86_64 70cb736e4fdee330cd0dfab45875f6ea378ae819958dd15748c300b8d7285b42
+pkg libelf 0.197-1 x86_64 f8341a1e281ffd294d81891c95dfcd7cbcf9b5527b160d4b54848ec79a19abc1
+pkg libglvnd 1.7.0-3 x86_64 633c2e95d7798d0ce7ee1b7fe970a22325f7f6d35b9f923bb61b223a80934437
+pkg libpciaccess 0.19-1 x86_64 ef533895e7688da61749bee185103435dbe635d9773d092fb0516e132817e39f
+pkg libx11 1.8.14-1 x86_64 47fff5bbeadabe30b5fb1ad3f3609c20e6064ef002ba0377dfd8564ec813da7b
+pkg libxcb 1.17.0-1 x86_64 2b2e7ac64b1d56c08a227c10bcab179605f2773f31db0a8c89f49f4e5b2f1292
+pkg libxshmfence 1.3.3-1 x86_64 39d0f128e4efc393fcd3b42f20046ec0e854341b601f14b457d67add86036d13
+pkg libxxf86vm 1.1.7-1 x86_64 b9215b44734a0149f6e9b3c9bfcbb5abef2b6f32b2767ed628bafc3f0cc38934
+pkg llvm-libs 23.1.5-1 x86_64 5c9613f1d807d4f5b0d9ae9d70163026732ce12934b9d891d28922036ccebdcb
+pkg lm_sensors 1:3.6.2-1 x86_64 5363304255a506cf71e1ed4f0464166e5f2aad6f0ae444fe08cafd8c83bf11ff
+pkg mesa 1:26.3.1-3 x86_64 cdc8d24d30887522213081c9ad62c0b58ccc7255fdfd5293f04a24202309a379
+pkg mesa-utils 9.0.0-7 x86_64 2433deec3f9b3c166c1976ea0cecf1de9466a5b55525df9b6a0cf273b4747fc1
+pkg spirv-tools 1:1.4.363.0-1 x86_64 04b83f2e9fbf38cd349031b105a49d6baf451f7116e84428fc0bfe55a3968010
+pkg vulkan-icd-loader 1.4.363.0-1 x86_64 c84e1c9752eeebcc7d9aa5e755c8fd5291c12e8d4e3a17ab83435ee51715dcdc
+pkg vulkan-tools 1.4.363.0-1 x86_64 b8d0cab28210881c237bdee344bfe6c4a43cf77373e6f8e6cfc3e98a575e2045
+pkg vulkan-virtio 1:26.3.1-3 x86_64 e132f2bbd0679a31d327f503511fdb8e7fbf247ac68e9337f98e0b0c7d8a4f67
+pkg xcb-util-keysyms 0.4.1-5 x86_64 312213911881c0742e2a825432feac761e863945b74bb3a6daca97a99778d35e
+take libdecor usr/lib/libdecor-0.so.0
+take libdecor usr/lib/libdecor-0.so.0.200.5
+take libdisplay-info usr/lib/libdisplay-info.so.0.3.0
+take libdisplay-info usr/lib/libdisplay-info.so.3
+take libdrm usr/lib/libdrm_amdgpu.so.1
+take libdrm usr/lib/libdrm_amdgpu.so.1.134.0
+take libdrm usr/lib/libdrm_intel.so.1
+take libdrm usr/lib/libdrm_intel.so.1.134.0
+take libedit usr/lib/libedit.so.0
+take libedit usr/lib/libedit.so.0.0.78
+take libelf usr/lib/libelf-0.197.so
+take libelf usr/lib/libelf.so.1
+take libglvnd usr/lib/libEGL.so.1
+take libglvnd usr/lib/libEGL.so.1.1.0
+take libglvnd usr/lib/libGL.so.1
+take libglvnd usr/lib/libGL.so.1.7.0
+take libglvnd usr/lib/libGLESv2.so.2
+take libglvnd usr/lib/libGLESv2.so.2.1.0
+take libglvnd usr/lib/libGLX.so.0
+take libglvnd usr/lib/libGLX.so.0.0.0
+take libglvnd usr/lib/libGLdispatch.so.0
+take libglvnd usr/lib/libGLdispatch.so.0.0.0
+take libglvnd usr/lib/libOpenGL.so.0
+take libglvnd usr/lib/libOpenGL.so.0.0.0
+take libpciaccess usr/lib/libpciaccess.so.0
+take libpciaccess usr/lib/libpciaccess.so.0.11.1
+take libx11 usr/lib/libX11-xcb.so.1
+take libx11 usr/lib/libX11-xcb.so.1.0.0
+take libxcb usr/lib/libxcb-dri3.so.0
+take libxcb usr/lib/libxcb-dri3.so.0.1.0
+take libxcb usr/lib/libxcb-glx.so.0
+take libxcb usr/lib/libxcb-glx.so.0.0.0
+take libxcb usr/lib/libxcb-present.so.0
+take libxcb usr/lib/libxcb-present.so.0.0.0
+take libxcb usr/lib/libxcb-randr.so.0
+take libxcb usr/lib/libxcb-randr.so.0.1.0
+take libxcb usr/lib/libxcb-sync.so.1
+take libxcb usr/lib/libxcb-sync.so.1.0.0
+take libxcb usr/lib/libxcb-xfixes.so.0
+take libxcb usr/lib/libxcb-xfixes.so.0.0.0
+take libxshmfence usr/lib/libxshmfence.so.1
+take libxshmfence usr/lib/libxshmfence.so.1.0.0
+take libxxf86vm usr/lib/libXxf86vm.so.1
+take libxxf86vm usr/lib/libXxf86vm.so.1.0.0
+take llvm-libs usr/lib/libLLVM.so.23.1
+take lm_sensors usr/lib/libsensors.so.5
+take lm_sensors usr/lib/libsensors.so.5.0.0
+take mesa usr/lib/dri/libdril_dri.so
+take mesa usr/lib/dri/swrast_dri.so
+take mesa usr/lib/dri/virtio_gpu_dri.so
+take mesa usr/lib/dri/zink_dri.so
+take mesa usr/lib/gbm/dri_gbm.so
+take mesa usr/lib/libEGL_mesa.so.0
+take mesa usr/lib/libEGL_mesa.so.0.0.0
+take mesa usr/lib/libGLX_mesa.so.0
+take mesa usr/lib/libGLX_mesa.so.0.0.0
+take mesa usr/lib/libgallium-26.3.1-arch1.3.so
+take mesa usr/share/drirc.d
+take mesa usr/share/glvnd/egl_vendor.d/50_mesa.json
+take mesa-utils usr/bin/eglgears_wayland
+take mesa-utils usr/bin/eglinfo
+take mesa-utils usr/bin/es2_info
+take mesa-utils usr/bin/es2gears_wayland
+take spirv-tools usr/lib/libSPIRV-Tools.so
+take vulkan-icd-loader usr/lib/libvulkan.so.1
+take vulkan-icd-loader usr/lib/libvulkan.so.1.4.363
+take vulkan-tools usr/bin/vkcube
+take vulkan-tools usr/bin/vulkaninfo
+take vulkan-virtio usr/lib/libvulkan_virtio.so
+take vulkan-virtio usr/share/vulkan/icd.d/virtio_icd.json
+take xcb-util-keysyms usr/lib/libxcb-keysyms.so.1
+take xcb-util-keysyms usr/lib/libxcb-keysyms.so.1.0.0

@@ -1,0 +1,22 @@
+# Checks every pull request: tools/build.py builds all packages and the website, and stops with a message for each
+# mistake. Nothing is published, and the pull request gets no rights beyond reading.
+name: Check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the packages and build the website
+        run: python3 tools/build.py --out "$RUNNER_TEMP/site" --repo "${{ github.server_url }}/${{ github.repository }}"
+      - name: What changed
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          echo "### Packages in this pull request" >> "$GITHUB_STEP_SUMMARY"
+          git diff --name-only FETCH_HEAD HEAD -- packages | cut -d/ -f2 | sort -u | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"

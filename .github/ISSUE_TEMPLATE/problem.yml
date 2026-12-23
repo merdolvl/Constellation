@@ -1,0 +1,22 @@
+name: A problem with a package
+description: It does not install, does not start, or something in it does not work.
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      description: Its name, as on its page (for example spotify-client).
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you did, what you expected, and what happened instead. star's messages help (copy them from the App Center or the terminal).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: StellarOS version
+      description: Settings > About.

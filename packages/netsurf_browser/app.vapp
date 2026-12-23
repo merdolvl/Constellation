@@ -1,0 +1,10 @@
+# StellarOS app manifest (package "netsurf" of the App Center) - NetSurf, a third-party web browser (GPL-2.0)
+name=NetSurf
+description=Web browser - NetSurf 3.11 (HTML, CSS, https; no JavaScript)
+name.de=NetSurf
+description.de=Webbrowser - NetSurf 3.11 (HTML, CSS, https; kein JavaScript)
+icon=/usr/share/applications/netsurf_browser/icon.png
+category=Internet
+exec=netsurf.elf
+# web links (Settings > Default Apps; it takes the address as its argument)
+urls=http https

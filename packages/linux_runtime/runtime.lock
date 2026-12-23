@@ -1,0 +1,408 @@
+# linux-runtime: official Arch Linux packages in pinned versions and the files taken from them
+# (tools/linux/runtime.py lock wrote this on 2026-11-17; build reads it)
+version 2026.11.27-2
+pkg acl 2.4.0-1 x86_64 dca9ec50cf51243b86a67367a55e78b1851d31240b1edaf9c011f8511765d999
+pkg adwaita-cursors 51.0-1 any 7eba104ea1a7a04e3058bf5fc8108ec37bbd38b4966bc36722b23bfaff2e5af4
+pkg adwaita-icon-theme 51.0-1 any e64aba66149a0aced7a44f08e15c1e74ceeb18a6c7f86fbede88edccab57e685
+pkg alsa-lib 1.2.16.1-1 x86_64 2d2f2b3966cebd6ec75abbbdb4709a1093849207ada6624cdfe36f38d0f5c811
+pkg at-spi2-core 2.62.1-1 x86_64 2e77ea55a7c18cfeaf0092a48f3b873d67f84f208e593e4976a34e45f6b717e6
+pkg attr 2.6.0-1 x86_64 0db32b421f67000950f7b55b531291ce8c13985c5444425b22dce94d485daed1
+pkg audit 4.2.1-1 x86_64 6b2f7e400336d05bf9a4b1b65015e4a7ac3a3842fbc67790913f9748513b964e
+pkg avahi 1:0.9rc5-2 x86_64 be55af7cf20701e6e9786d15cc20b36e6764b5d062261cad7954db34e9dd9408
+pkg bash 5.3.20-1 x86_64 73a67dc509ed4a6dd64e4c7eca2895643f48083940f49431782ce78c4d4619e1
+pkg brotli 1.2.1-1 x86_64 dff80818057da76e93c90045f7d9eef0469c35caa03b153cae02ba47bd3c4db2
+pkg bzip2 1.0.8-6 x86_64 8779003d659c441b952095c19907603a738c1366f25cc51be3fd139fa4e95748
+pkg cairo 1.18.6-1 x86_64 0df806e0edf067d62b417c77d978a7577c4d6e11a724db3c12adea1a425666a1
+pkg coreutils 9.12-3 x86_64 cc26997b36bff4a8e175f7daaf060551b74cc6332e034fa1e4267f988b934ed3
+pkg dbus 1.16.4-1 x86_64 04917312c828d336d78269cb1ccefa508a2dc4bca6de611c3988734b752337d4
+pkg diffutils 3.12-2 x86_64 53830e09d46ceccde48a0fc1dcee026902e2a639a1b8a5e2a091d2a9d90b6967
+pkg expat 2.10.0-1 x86_64 d6abf3bcd65696164476cbe1757eb669e2c25b748d2ac22c4029301fcfca29f0
+pkg findutils 4.11.0-1 x86_64 76ac56a7f03039d163306701e5c02777b9b7170ad5388e66e46c363dd2792edf
+pkg flac 1.5.0-1 x86_64 7c8dce6bde402b9d243fd240847722a57b94df1dbf53e0cabc9119219dd04735
+pkg fontconfig 2:2.18.3-2 x86_64 c3d961568e10d0bc035b52554333535d31853310b9b7936eedf5d026425d3adf
+pkg freetype2 2.15.0-1 x86_64 51ac42a702634f0fd8eb78a6c6110e1abb33c4f6045b432f46a915afdd370cc5
+pkg fribidi 1.0.18-1 x86_64 eb74b1470a27f71525eb32b022d41c7c1c8fe2d2cb0da2ab888b080524b43bf0
+pkg gdk-pixbuf2 2.44.8-1 x86_64 48de0aa8c384d6cc4092851c462bbf17cb3275967f112f7b31e19443ff86b78f
+pkg glib2 2.90.1-1 x86_64 b7d930dae1b926dd8dfa9375183182ebc7a26689428fd109feaeace3aecf99a0
+pkg glibc 2.44+r50+g1848099f063e-1 x86_64 e8e4d50d45cb2bd21c9f7eabacc6a01bd5eb93dbd476f3f44d44038fc1eba417
+pkg glycin 2.2.6-1 x86_64 fbecb419facb7d4c1c65bd6f9a49186a692cd57aa4f41ff38b40f9da7c91d4d0
+pkg gmp 6.3.0-3 x86_64 2969061e117d2a8c19d89427b0b88e1c956a6269bc0602087d41aecd15097064
+pkg gnutls 3.8.13-3 x86_64 a61d5d908aa83ad2ed6ddffda70ae2ddb5a81852dddcbf68ec42c1744e8a8ee9
+pkg graphite 1:1.3.15-1 x86_64 b3bd9b30b0715c36b5cfd997ca35ada9c559b1f89f3c386cae7847714c7a5ea2
+pkg grep 3.12-2 x86_64 9dd8a5dad99e8d388b1fb1406919de218d30c7e49924f615a12d3f2deaaecfe2
+pkg gsettings-desktop-schemas 51.0-1 any a643fb0af16f7795e8d8c8ea09625997749f2cc498473b1a3c37cc9e15c5495a
+pkg gsettings-system-schemas 51.0-1 any a8aec16f9124e6b3fd38b5f50305ab8a7ac793f29eadbddf666e92cf01f833fa
+pkg gtk3 1:3.24.52-2 x86_64 898965abbebb37f6ef155e08c68292f1cb75eff12dc25af736c5565a765361a1
+pkg harfbuzz 15.1.0-1 x86_64 ea4e65751012d77756717e76dbe0a97245ee9a0d87b9475b1d8ff7a16007ae65
+pkg hicolor-icon-theme 0.18-1 any 22ec69012b9a55e276b5891f916366f692541dce3793bff3e85a28a10b91990a
+pkg icu 78.3-1 x86_64 118fe41efa6c550f3fe67893946dcea2c6cbb5272299a6ddf4160fb17f3e4bb0
+pkg json-glib 1.10.8-1 x86_64 3c2ec1b51d45f7c2d0cee7d28520b0772cc6d01fa09b808536e08dca7dd638eb
+pkg lame 4.0-1 x86_64 2c7bf7150e41a12b7b2ef62fec6ab5a071e20b537ac734490922fa64c204af77
+pkg leancrypto 1.9.1-1 x86_64 0494b72775287ab8a9f87dbb9a579cdde1e39fbb855e9040cf7bae793f04339f
+pkg libasyncns 1:0.8+r3+g68cd5af-3 x86_64 de65e601391ace5c126e863ad67245b03cfe87f46c12b509668f3da2419bbf15
+pkg libcap 2.78-1 x86_64 3e984fe1d323b1c5a5fc60fef005776a4882fbca913d6fe3c41ad11128929ed1
+pkg libcap-ng 0.9.6-1 x86_64 05b0a8356f898e251845b2e5ffa5966be21ca85f3eaaf5aeb8a9e8df4148ba5c
+pkg libcloudproviders 0.4.2-1 x86_64 0deab0e90833a1f7600a8c13cef3c4fcc0a998d446e5f4e497200a734ac27195
+pkg libcups 2:2.4.20-1 x86_64 a83b00e3578c33b11e1d0713599689e6c601c8b569a55fbbe656164985799be2
+pkg libdatrie 0.2.14-1 x86_64 f5ad651ed99afa29d44c662da4f2c6e93764e8a1d47487f41837be1c94ddd38e
+pkg libdrm 2.4.134-1 x86_64 29d101f13d219d01ee4aae25e8f84026e0740d747d56c37ea5573c4618e7df04
+pkg libepoxy 1.5.10-3 x86_64 6e3f4e026b94d45b044f8c15ef0cc04772eafa892dd8b0bf037b1f865f0aaa33
+pkg libffi 3.8.0-1 x86_64 5d21227f2a1d10db60d0cf5bb02b36a1801ae61dc7dae8c3bc1afa548afd8601
+pkg libgcc 16.2.1+r23+gd564253eb6c8-1 x86_64 7367dad49fc3229bde804816d412ab77306d433b1f92e4126b8b3ba3502c67d6
+pkg libidn2 2.3.8-1 x86_64 1749bdd4c395913df18c57fdd42820d3de88738b7163b7aa254d13e3da7b1d9d
+pkg libogg 1.3.6-1 x86_64 b6d4724c1ed16b4806fa596cd823a2930efeeddeb95f7d8a869644b665a9ba37
+pkg libp11-kit 0.26.6-1 x86_64 d7aeee5e9f20e0af6d682c853ab9cf8fdc60f1140b222e23dc03be8e26e70669
+pkg libpng 1.6.59-1 x86_64 c25e3f039aa598e65d01ee4404cb4a83b383b53b483a7b8627e391cc2c036de1
+pkg libpulse 17.0+r134+g77d25a1e6-2 x86_64 7b994b72565823ea2732a41fd1e47355d9e247bf47749a7cc9a7245a306c13c7
+pkg libseccomp 2.6.0-1 x86_64 3d3effb23898177d0faece196ac664859d29027b64cdeee3a09a2c3967b8401d
+pkg libsndfile 1.2.2-4 x86_64 9b580a25a4d38f688c3561bacdd1d8c2d3451eee657f317220a38cffe41fa512
+pkg libstdc++ 16.2.1+r23+gd564253eb6c8-1 x86_64 15dc6bd2f3a2ee17fcd79a14325e9e0037722a592b2bdc55e1665d92112eaa51
+pkg libtasn1 4.21.0-1 x86_64 00e50489d3c00951380d578cf89ebd7d7a38d97269e7ca9ccc9cde146f1e21da
+pkg libthai 0.1.30-1 x86_64 890798f30ac72d0ca3b59dc5fe8eebe8f923bf09bdb1bc2ec75bc200d7aa70a2
+pkg libunistring 1.4.2-1 x86_64 582625bc02e710b587f4ed319e5c7ad29fd5d4d424b6384f125fc094f07ce590
+pkg libvorbis 1.3.7-4 x86_64 3aea2a31212fe7aa9f3d8922e8f71c2608d6260e8af0b7c1b5da790786763089
+pkg libx11 1.8.14-1 x86_64 47fff5bbeadabe30b5fb1ad3f3609c20e6064ef002ba0377dfd8564ec813da7b
+pkg libxau 1.0.12-1 x86_64 605c8b059c36792f4e0cc235acadf39d0762df6c7878825a1be01a00ae7ea21e
+pkg libxcb 1.17.0-1 x86_64 2b2e7ac64b1d56c08a227c10bcab179605f2773f31db0a8c89f49f4e5b2f1292
+pkg libxcomposite 0.4.7-1 x86_64 5d11e648ccccbd7cf19884a677441528d8546eb89a4fda57febb08446e619917
+pkg libxcursor 1.2.3-1 x86_64 2a90267877c2f5ffe6c41a8ef91e6def3b7720de7b4b2628b329373ce20c1b99
+pkg libxdamage 1.1.7-1 x86_64 36be52372da7f2f49f949fc8a0f3c6e4eaee6fb03761d67e17355bd15ea6cee6
+pkg libxdmcp 1.1.5-2 x86_64 623c957c2fd4b427a0f5a531da44931f9f66521391ee0bd0e635479947036b65
+pkg libxext 1.3.7-1 x86_64 ac56905dc51bb652eca5f706fd7e7bb7ea81d4e057a236139fc769ce5ea10cf1
+pkg libxfixes 6.0.2-1 x86_64 d58ab2dbf326e36cf84792fe0dc12c34239ea04ac34159006a566103203db272
+pkg libxi 1.8.4-1 x86_64 264bcc5732f144774922654c2975504583451504044168798fe2f11cb2b0a5bc
+pkg libxinerama 1.1.6-1 x86_64 7a91e2e649d9b24946b2b8088c3d7f70fa0673a96d3bae80497f403e57fb7654
+pkg libxkbcommon 1.13.2-1 x86_64 18d8dc90958eda2edaab9b671ee96c2c1f2b1a322618eca97c7c04605d738581
+pkg libxml2 2.15.4-1 x86_64 a6b5c30f51a7ca7c85348de8e83280e6825a8f3e193cc6916ecd8e695d4a24bb
+pkg libxrandr 1.5.5-1 x86_64 49d3a3596311477f8ad2e1735dae612013118802822f21ce22886f65103dd899
+pkg libxrender 0.9.13-1 x86_64 893571a9e101faf7a8d3fbdb13a76513236e6ceffd7c2229721bcc53e957b9a4
+pkg mesa 1:26.3.1-3 x86_64 cdc8d24d30887522213081c9ad62c0b58ccc7255fdfd5293f04a24202309a379
+pkg mpg123 1.33.7-1 x86_64 af9bbea4f7c003f2c4b604430582d58b7b232c5adcda673d15401c3faf1943f2
+pkg ncurses 6.6-2 x86_64 9b80390fd681121443a45a51b74e2e2ade245ce22af8769915d63165b727e27c
+pkg nettle 4.0-1 x86_64 679138a8405ca383aba7836d54fdc282db9394b7dc23c097b8965f70119adf13
+pkg nspr 4.40-1 x86_64 00c276c71d748e5220757f26776f4ad340b1cb477eb835de0d088f9b36277ad7
+pkg nss 3.133-1 x86_64 00b84d9ed00073122197f078637a622d024cf3b08ec226420652124079afb694
+pkg openssl 4.1.0-1 x86_64 424dd78c9225ffdc45d9862694a1bad83a404b73585cc1a7e6f78e1ef0eadfd4
+pkg opus 1.6.1-1 x86_64 191b1f303950e184bdbe12105d8cb06e69e727e8f9160cfdcf33105f70d05b46
+pkg pango 1:1.58.2-1 x86_64 9b74c73056ce6b2aca83bf1647f79f0a6bf53f204c5273b03530e034472db13c
+pkg pcre2 10.49-1 x86_64 e37f4152ff869a6ba050ad08307d7b6b474f4d48cbe0c6ccc01ce9118a774dbf
+pkg pixman 0.46.4-1 x86_64 e87e665d25a2230a178d8490202e1d677fde5908f68ebedf7d987308fc26fcb6
+pkg readline 8.3.6-1 x86_64 016b2aeebfbe9dfb89283c52bb49487d95ea23a875d477da42d000a793613020
+pkg sed 4.10-2 x86_64 90733f34fe5791b554b935998df858350bcea53061257dba06829ce3533f8e01
+pkg sqlite 3.54.1-1 x86_64 d2584b4d8455bffe0f6acee34837f416248e624578ead28fe5b24d7ce94d1073
+pkg systemd-libs 262.2-1 x86_64 82c6dd9412435fd1df971419554fd1c156cf0dca541cf1d34a7b0017cbf264d3
+pkg tinysparql 3.12.0-1 x86_64 f2f75be63d3d9d76a68275f4d3749cc429c924ccd90203e1ae60c8900d518498
+pkg ttf-dejavu 2.37+18+g9b5d1b2f-8 any d46da489e776dd3d74def85d6d613509db408e9de7a7e3445c63832fd3798e65
+pkg util-linux-libs 2.42.4-1 x86_64 56075bc7da9be4470da36a040195f98aac0afbc1edcc7e4f27e6d267dcaf9f37
+pkg wayland 1.26.0-1 x86_64 0bf83ec9dd5b9e4037e7fd7d5ded70838bb50f82aa43e8280c8c0025c92804a9
+pkg which 2.25-1 x86_64 f9a30aca3eba69a4ad5e9b0117f8fcc60a33770e4ed435634b8d4c167363fe4f
+pkg xkeyboard-config 2.49-1 any 79827e026c2d0fd52a8d3dfa3fa75d990cf5ff3b93b73ff95c9d6b19037df340
+pkg zlib 1:1.4-1 x86_64 a56796509f9b9e953e31b2fbeef5ae6bb61bff7e3e84cde3f4184581e9eb810c
+pkg zstd 1.5.7-3 x86_64 d4cf0049137124c8a025eedfad267a3e8a02310c9efb9d1ae4a61aa1d02789fc
+take acl usr/lib/libacl.so.1
+take acl usr/lib/libacl.so.1.2.2400
+take adwaita-cursors usr/share/icons/Adwaita
+take adwaita-icon-theme usr/share/icons/Adwaita
+take alsa-lib usr/lib/libasound.so.2
+take alsa-lib usr/lib/libasound.so.2.0.0
+take at-spi2-core usr/lib/libatk-1.0.so.0
+take at-spi2-core usr/lib/libatk-1.0.so.0.26210.1
+take at-spi2-core usr/lib/libatk-bridge-2.0.so.0
+take at-spi2-core usr/lib/libatk-bridge-2.0.so.0.0.0
+take at-spi2-core usr/lib/libatspi.so.0
+take at-spi2-core usr/lib/libatspi.so.0.0.1
+take attr usr/lib/libattr.so.1
+take attr usr/lib/libattr.so.1.1.2600
+take audit usr/lib/libaudit.so.1
+take audit usr/lib/libaudit.so.1.0.0
+take avahi usr/lib/libavahi-client.so.3
+take avahi usr/lib/libavahi-client.so.3.2.9
+take avahi usr/lib/libavahi-common.so.3
+take avahi usr/lib/libavahi-common.so.3.5.4
+take bash usr/bin/bash
+take bash usr/bin/sh
+take brotli usr/lib/libbrotlicommon.so.1
+take brotli usr/lib/libbrotlicommon.so.1.2.1
+take brotli usr/lib/libbrotlidec.so.1
+take brotli usr/lib/libbrotlidec.so.1.2.1
+take brotli usr/lib/libbrotlienc.so.1
+take brotli usr/lib/libbrotlienc.so.1.2.1
+take bzip2 usr/lib/libbz2.so.1.0
+take bzip2 usr/lib/libbz2.so.1.0.8
+take cairo usr/lib/libcairo-gobject.so.2
+take cairo usr/lib/libcairo-gobject.so.2.11806.6
+take cairo usr/lib/libcairo.so.2
+take cairo usr/lib/libcairo.so.2.11806.6
+take coreutils usr/bin/basename
+take coreutils usr/bin/cat
+take coreutils usr/bin/chmod
+take coreutils usr/bin/chown
+take coreutils usr/bin/cp
+take coreutils usr/bin/cut
+take coreutils usr/bin/date
+take coreutils usr/bin/dd
+take coreutils usr/bin/df
+take coreutils usr/bin/dirname
+take coreutils usr/bin/du
+take coreutils usr/bin/echo
+take coreutils usr/bin/env
+take coreutils usr/bin/expr
+take coreutils usr/bin/false
+take coreutils usr/bin/head
+take coreutils usr/bin/id
+take coreutils usr/bin/ln
+take coreutils usr/bin/ls
+take coreutils usr/bin/md5sum
+take coreutils usr/bin/mkdir
+take coreutils usr/bin/mktemp
+take coreutils usr/bin/mv
+take coreutils usr/bin/nproc
+take coreutils usr/bin/paste
+take coreutils usr/bin/printf
+take coreutils usr/bin/readlink
+take coreutils usr/bin/realpath
+take coreutils usr/bin/rm
+take coreutils usr/bin/rmdir
+take coreutils usr/bin/seq
+take coreutils usr/bin/sha256sum
+take coreutils usr/bin/sleep
+take coreutils usr/bin/sort
+take coreutils usr/bin/stat
+take coreutils usr/bin/tail
+take coreutils usr/bin/tee
+take coreutils usr/bin/touch
+take coreutils usr/bin/tr
+take coreutils usr/bin/true
+take coreutils usr/bin/uname
+take coreutils usr/bin/uniq
+take coreutils usr/bin/wc
+take dbus usr/bin/dbus-daemon
+take dbus usr/lib/libdbus-1.so.3
+take dbus usr/lib/libdbus-1.so.3.38.5
+take dbus usr/share/dbus-1/session.conf
+take diffutils usr/bin/cmp
+take expat usr/lib/libexpat.so.1
+take expat usr/lib/libexpat.so.1.13.1
+take findutils usr/bin/find
+take findutils usr/bin/xargs
+take flac usr/lib/libFLAC.so.14
+take flac usr/lib/libFLAC.so.14.0.0
+take fontconfig etc/fonts
+take fontconfig usr/lib/libfontconfig.so.1
+take fontconfig usr/lib/libfontconfig.so.1.17.0
+take fontconfig usr/share/fontconfig
+take freetype2 usr/lib/libfreetype.so.6
+take freetype2 usr/lib/libfreetype.so.6.20.7
+take fribidi usr/lib/libfribidi.so.0
+take fribidi usr/lib/libfribidi.so.0.4.0
+take gdk-pixbuf2 usr/lib/libgdk_pixbuf-2.0.so.0
+take gdk-pixbuf2 usr/lib/libgdk_pixbuf-2.0.so.0.4400.8
+take glib2 usr/lib/libgio-2.0.so.0
+take glib2 usr/lib/libgio-2.0.so.0.9000.1
+take glib2 usr/lib/libglib-2.0.so.0
+take glib2 usr/lib/libglib-2.0.so.0.9000.1
+take glib2 usr/lib/libgmodule-2.0.so.0
+take glib2 usr/lib/libgmodule-2.0.so.0.9000.1
+take glib2 usr/lib/libgobject-2.0.so.0
+take glib2 usr/lib/libgobject-2.0.so.0.9000.1
+take glib2 usr/share/glib-2.0/schemas
+take glibc usr/lib/ld-linux-x86-64.so.2
+take glibc usr/lib/libc.so.6
+take glibc usr/lib/libdl.so.2
+take glibc usr/lib/libm.so.6
+take glibc usr/lib/libpthread.so.0
+take glycin usr/lib/libglycin-2.so.0
+take gmp usr/lib/libgmp.so.10
+take gmp usr/lib/libgmp.so.10.5.0
+take gnutls usr/lib/libgnutls.so.30
+take gnutls usr/lib/libgnutls.so.30.42.0
+take graphite usr/lib/libgraphite2.so.3
+take graphite usr/lib/libgraphite2.so.3.3.1
+take grep usr/bin/grep
+take gsettings-desktop-schemas usr/share/glib-2.0/schemas
+take gsettings-system-schemas usr/share/glib-2.0/schemas
+take gtk3 usr/lib/libgdk-3.so.0
+take gtk3 usr/lib/libgdk-3.so.0.2420.32
+take gtk3 usr/lib/libgtk-3.so.0
+take gtk3 usr/lib/libgtk-3.so.0.2420.32
+take gtk3 usr/share/glib-2.0/schemas
+take harfbuzz usr/lib/libharfbuzz.so.0
+take harfbuzz usr/lib/libharfbuzz.so.0.61510.0
+take hicolor-icon-theme usr/share/icons/hicolor
+take icu usr/lib/libicudata.so.78
+take icu usr/lib/libicudata.so.78.3
+take icu usr/lib/libicuuc.so.78
+take icu usr/lib/libicuuc.so.78.3
+take json-glib usr/lib/libjson-glib-1.0.so.0
+take json-glib usr/lib/libjson-glib-1.0.so.0.1000.8
+take lame usr/lib/libmp3lame.so.0
+take lame usr/lib/libmp3lame.so.0.0.0
+take leancrypto usr/lib/libleancrypto.so.1.9
+take leancrypto usr/lib/libleancrypto.so.1.9.1
+take libasyncns usr/lib/libasyncns.so.0
+take libasyncns usr/lib/libasyncns.so.0.3.1
+take libcap usr/lib/libcap.so.2
+take libcap usr/lib/libcap.so.2.78
+take libcap-ng usr/lib/libcap-ng.so.0
+take libcap-ng usr/lib/libcap-ng.so.0.0.0
+take libcloudproviders usr/lib/libcloudproviders.so.0
+take libcloudproviders usr/lib/libcloudproviders.so.0.4.2
+take libcups usr/lib/libcups.so.2
+take libdatrie usr/lib/libdatrie.so.1
+take libdatrie usr/lib/libdatrie.so.1.4.1
+take libdrm usr/lib/libdrm.so.2
+take libdrm usr/lib/libdrm.so.2.134.0
+take libepoxy usr/lib/libepoxy.so.0
+take libepoxy usr/lib/libepoxy.so.0.0.0
+take libffi usr/lib/libffi.so.8
+take libffi usr/lib/libffi.so.8.5.0
+take libgcc usr/lib/libgcc_s.so.1
+take libidn2 usr/lib/libidn2.so.0
+take libidn2 usr/lib/libidn2.so.0.4.0
+take libogg usr/lib/libogg.so.0
+take libogg usr/lib/libogg.so.0.8.6
+take libp11-kit usr/lib/libp11-kit.so.0
+take libp11-kit usr/lib/libp11-kit.so.0.4.12
+take libpng usr/lib/libpng16.so.16
+take libpng usr/lib/libpng16.so.16.59.0
+take libpulse usr/lib/libpulse-simple.so.0
+take libpulse usr/lib/libpulse-simple.so.0.1.1
+take libpulse usr/lib/libpulse.so.0
+take libpulse usr/lib/libpulse.so.0.24.3
+take libpulse usr/lib/pulseaudio/libpulsecommon-17.0.so
+take libseccomp usr/lib/libseccomp.so.2
+take libseccomp usr/lib/libseccomp.so.2.6.0
+take libsndfile usr/lib/libsndfile.so.1
+take libsndfile usr/lib/libsndfile.so.1.0.37
+take libstdc++ usr/lib/libstdc++.so.6
+take libstdc++ usr/lib/libstdc++.so.6.0.36
+take libtasn1 usr/lib/libtasn1.so.6
+take libtasn1 usr/lib/libtasn1.so.6.6.5
+take libthai usr/lib/libthai.so.0
+take libthai usr/lib/libthai.so.0.3.2
+take libunistring usr/lib/libunistring.so.5
+take libunistring usr/lib/libunistring.so.5.2.1
+take libvorbis usr/lib/libvorbis.so.0
+take libvorbis usr/lib/libvorbis.so.0.4.9
+take libvorbis usr/lib/libvorbisenc.so.2
+take libvorbis usr/lib/libvorbisenc.so.2.0.12
+take libx11 usr/lib/libX11.so.6
+take libx11 usr/lib/libX11.so.6.4.0
+take libxau usr/lib/libXau.so.6
+take libxau usr/lib/libXau.so.6.0.0
+take libxcb usr/lib/libxcb-render.so.0
+take libxcb usr/lib/libxcb-render.so.0.0.0
+take libxcb usr/lib/libxcb-shm.so.0
+take libxcb usr/lib/libxcb-shm.so.0.0.0
+take libxcb usr/lib/libxcb.so.1
+take libxcb usr/lib/libxcb.so.1.1.0
+take libxcomposite usr/lib/libXcomposite.so.1
+take libxcomposite usr/lib/libXcomposite.so.1.0.0
+take libxcursor usr/lib/libXcursor.so.1
+take libxcursor usr/lib/libXcursor.so.1.0.2
+take libxdamage usr/lib/libXdamage.so.1
+take libxdamage usr/lib/libXdamage.so.1.1.0
+take libxdmcp usr/lib/libXdmcp.so.6
+take libxdmcp usr/lib/libXdmcp.so.6.0.0
+take libxext usr/lib/libXext.so.6
+take libxext usr/lib/libXext.so.6.4.0
+take libxfixes usr/lib/libXfixes.so.3
+take libxfixes usr/lib/libXfixes.so.3.1.0
+take libxi usr/lib/libXi.so.6
+take libxi usr/lib/libXi.so.6.1.0
+take libxinerama usr/lib/libXinerama.so.1
+take libxinerama usr/lib/libXinerama.so.1.0.0
+take libxkbcommon usr/lib/libxkbcommon.so.0
+take libxkbcommon usr/lib/libxkbcommon.so.0.13.2
+take libxml2 usr/lib/libxml2.so.16
+take libxml2 usr/lib/libxml2.so.16.1.4
+take libxrandr usr/lib/libXrandr.so.2
+take libxrandr usr/lib/libXrandr.so.2.2.0
+take libxrender usr/lib/libXrender.so.1
+take libxrender usr/lib/libXrender.so.1.3.0
+take mesa usr/lib/libgbm.so.1
+take mesa usr/lib/libgbm.so.1.0.0
+take mpg123 usr/lib/libmpg123.so.0
+take mpg123 usr/lib/libmpg123.so.0.49.4
+take ncurses usr/lib/libncursesw.so.6
+take ncurses usr/lib/libncursesw.so.6.6
+take nettle usr/lib/libhogweed.so.7
+take nettle usr/lib/libhogweed.so.7.0
+take nettle usr/lib/libnettle.so.9
+take nettle usr/lib/libnettle.so.9.0
+take nspr usr/lib/libnspr4.so
+take nspr usr/lib/libplc4.so
+take nspr usr/lib/libplds4.so
+take nss usr/lib/libfreebl3.so
+take nss usr/lib/libfreeblpriv3.so
+take nss usr/lib/libnss3.so
+take nss usr/lib/libnssutil3.so
+take nss usr/lib/libsmime3.so
+take nss usr/lib/libsoftokn3.so
+take openssl usr/lib/libcrypto.so.4
+take opus usr/lib/libopus.so.0
+take opus usr/lib/libopus.so.0.11.1
+take pango usr/lib/libpango-1.0.so.0
+take pango usr/lib/libpango-1.0.so.0.5800.2
+take pango usr/lib/libpangocairo-1.0.so.0
+take pango usr/lib/libpangocairo-1.0.so.0.5800.2
+take pango usr/lib/libpangoft2-1.0.so.0
+take pango usr/lib/libpangoft2-1.0.so.0.5800.2
+take pcre2 usr/lib/libpcre2-8.so.0
+take pcre2 usr/lib/libpcre2-8.so.0.16.1
+take pixman usr/lib/libpixman-1.so.0
+take pixman usr/lib/libpixman-1.so.0.46.4
+take readline usr/lib/libreadline.so.8
+take readline usr/lib/libreadline.so.8.3
+take sed usr/bin/sed
+take sqlite usr/lib/libsqlite3.so.0
+take sqlite usr/lib/libsqlite3.so.3.54.1
+take systemd-libs usr/lib/libsystemd.so.0
+take systemd-libs usr/lib/libsystemd.so.0.45.0
+take systemd-libs usr/lib/libudev.so.1
+take systemd-libs usr/lib/libudev.so.1.7.15
+take tinysparql usr/lib/libtinysparql-3.0.so.0
+take tinysparql usr/lib/libtinysparql-3.0.so.0.1200.0
+take ttf-dejavu usr/share/fonts/TTF
+take util-linux-libs usr/lib/libblkid.so.1
+take util-linux-libs usr/lib/libblkid.so.1.1.0
+take util-linux-libs usr/lib/libmount.so.1
+take util-linux-libs usr/lib/libmount.so.1.1.0
+take wayland usr/lib/libwayland-client.so.0
+take wayland usr/lib/libwayland-client.so.0.26.0
+take wayland usr/lib/libwayland-cursor.so.0
+take wayland usr/lib/libwayland-cursor.so.0.26.0
+take wayland usr/lib/libwayland-egl.so.1
+take wayland usr/lib/libwayland-egl.so.1.26.0
+take which usr/bin/which
+take xkeyboard-config usr/share/X11/xkb
+take xkeyboard-config usr/share/xkeyboard-config-2
+take zlib usr/lib/libz.so.1
+take zlib usr/lib/libz.so.1.4
+take zstd usr/lib/libzstd.so.1
+take zstd usr/lib/libzstd.so.1.5.7
+link lib64 usr/lib
+link usr/lib64 lib
+link bin/sh ../usr/bin/bash
+link bin/bash ../usr/bin/bash
+link etc/fonts/conf.d/10-hinting-slight.conf ../../../usr/share/fontconfig/conf.default/10-hinting-slight.conf
+link etc/fonts/conf.d/10-scale-bitmap-fonts.conf ../../../usr/share/fontconfig/conf.default/10-scale-bitmap-fonts.conf
+link etc/fonts/conf.d/10-yes-antialias.conf ../../../usr/share/fontconfig/conf.default/10-yes-antialias.conf
+link etc/fonts/conf.d/11-lcdfilter-default.conf ../../../usr/share/fontconfig/conf.default/11-lcdfilter-default.conf
+link etc/fonts/conf.d/20-unhint-small-vera.conf ../../../usr/share/fontconfig/conf.default/20-unhint-small-vera.conf
+link etc/fonts/conf.d/30-metric-aliases.conf ../../../usr/share/fontconfig/conf.default/30-metric-aliases.conf
+link etc/fonts/conf.d/40-nonlatin.conf ../../../usr/share/fontconfig/conf.default/40-nonlatin.conf
+link etc/fonts/conf.d/45-generic.conf ../../../usr/share/fontconfig/conf.default/45-generic.conf
+link etc/fonts/conf.d/45-latin.conf ../../../usr/share/fontconfig/conf.default/45-latin.conf
+link etc/fonts/conf.d/48-guessfamily.conf ../../../usr/share/fontconfig/conf.default/48-guessfamily.conf
+link etc/fonts/conf.d/48-spacing.conf ../../../usr/share/fontconfig/conf.default/48-spacing.conf
+link etc/fonts/conf.d/49-sansserif.conf ../../../usr/share/fontconfig/conf.default/49-sansserif.conf
+link etc/fonts/conf.d/50-user.conf ../../../usr/share/fontconfig/conf.default/50-user.conf
+link etc/fonts/conf.d/51-local.conf ../../../usr/share/fontconfig/conf.default/51-local.conf
+link etc/fonts/conf.d/60-generic.conf ../../../usr/share/fontconfig/conf.default/60-generic.conf
+link etc/fonts/conf.d/60-latin.conf ../../../usr/share/fontconfig/conf.default/60-latin.conf
+link etc/fonts/conf.d/65-fonts-persian.conf ../../../usr/share/fontconfig/conf.default/65-fonts-persian.conf
+link etc/fonts/conf.d/65-nonlatin.conf ../../../usr/share/fontconfig/conf.default/65-nonlatin.conf
+link etc/fonts/conf.d/69-unifont.conf ../../../usr/share/fontconfig/conf.default/69-unifont.conf
+link etc/fonts/conf.d/80-delicious.conf ../../../usr/share/fontconfig/conf.default/80-delicious.conf
+link etc/fonts/conf.d/90-synthetic.conf ../../../usr/share/fontconfig/conf.default/90-synthetic.conf

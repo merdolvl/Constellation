@@ -1,0 +1,8 @@
+# StellarOS app manifest (package "calculator" of the App Center)
+name=Calculator
+description=A pocket calculator: + - x /, percent, keyboard input
+name.de=Rechner
+description.de=Ein Taschenrechner: + - x /, Prozent, Eingabe über die Tastatur
+icon=/usr/share/applications/vivid_calc_app/icon.png
+category=Utilities
+exec=calculator.elf

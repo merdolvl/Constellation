@@ -1,0 +1,53 @@
+# StellarOS app manifest of a Linux app (docs/APPS.md): everything the App Center and vivid-run need.
+# Spotify is not in the package (Spotify's terms do not allow passing it on): when it is installed, vivapp takes
+# Spotify's own Linux package, the current version, from Spotify's Debian repository. Its index names the file, its size
+# and SHA-256 (read over HTTPS, the certificate checked); vivapp checks the download against it. The few libraries it
+# needs beyond linux-runtime (the tray icon's, libatomic) come from Arch Linux's archive, pinned to their SHA-256.
+
+# the package
+package=spotify-client
+version=stable-2
+depends=linux-runtime gpu-drivers
+summary=Spotify, the music streaming service: Spotify's own Linux app, downloaded from Spotify when you install it (about 185 MB). Drawn with the GPU when there is one
+
+# the app
+name=Spotify
+description=Music, podcasts and audiobooks
+category=Music
+# the app id its windows have (Wayland app_id): the taskbar puts them under this app
+wmclass=spotify
+icon=/usr/share/spotify/icons/spotify-linux-128.png
+# a window on the desktop through the Wayland bridge (Spotify is built on Chromium's engine, CEF); drawn with the GPU
+# (gpu-drivers, /dev/dri) when the machine has one, else in software. Like Chrome, it refuses its sandbox to root: for
+# the administrator it runs without.
+linux=/usr/share/spotify/spotify --enable-features=UseOzonePlatform --ozone-platform=wayland
+linux-root-args=--no-sandbox
+
+# what it may do (the user can switch each off in the App Center): stream music; its settings, login and cache are its
+# own folders in the home folder, its certificate store (CEF's NSS database) .pki or .local/share/pki - without it the
+# window stays empty
+permissions=network
+data=.config/spotify .cache/spotify .pki .local/share/pki
+
+# the vendor's files
+download=deb spotify-client https://repository.spotify.com dists/testing/non-free/binary-amd64/Packages spotify-client
+take=spotify-client usr/share/spotify
+# the libraries beyond linux-runtime (readelf on spotify and libcef.so)
+download=pkg libatomic 16.2.1+r23+gd564253eb6c8-1 x86_64 920cfea3dcac82e3d7c8ebbf64dfe341821c1118277d55b6c1e96035cd943656
+download=pkg libayatana-appindicator 0.6.1-1 x86_64 b903f60cb7e954c95f53850d41ca5c6d11beeb8650d187d7ea75751b0551c217
+download=pkg libayatana-indicator 0.9.5-1 x86_64 33de4365b572e3ac03a9058019834110c7521bda2241b8e4574d34a7d20c2d8f
+download=pkg ayatana-ido 0.10.4-1 x86_64 394bf0a6c90cfaaa8e1ea5b4545637a1c70765b8a0036f69224242206832b6c7
+download=pkg libdbusmenu-glib 18.10.20180917-2 x86_64 cd95a3dd2ab7de4a1f0295bcdbe4db1ae7b35771e195faf2696bc94659c6bd60
+download=pkg libdbusmenu-gtk3 18.10.20180917-2 x86_64 4b5ce5d42a2357ddc6924259df2579f4f231813fdf6fe42f00059bfe75d8b10d
+take=libatomic usr/lib/libatomic.so.1
+take=libatomic usr/lib/libatomic.so.1.2.0
+take=libayatana-appindicator usr/lib/libayatana-appindicator3.so.1
+take=libayatana-appindicator usr/lib/libayatana-appindicator3.so.1.0.0
+take=libayatana-indicator usr/lib/libayatana-indicator3.so.7
+take=libayatana-indicator usr/lib/libayatana-indicator3.so.7.0.0
+take=ayatana-ido usr/lib/libayatana-ido3-0.4.so.0
+take=ayatana-ido usr/lib/libayatana-ido3-0.4.so.0.0.0
+take=libdbusmenu-glib usr/lib/libdbusmenu-glib.so.4
+take=libdbusmenu-glib usr/lib/libdbusmenu-glib.so.4.0.12
+take=libdbusmenu-gtk3 usr/lib/libdbusmenu-gtk3.so.4
+take=libdbusmenu-gtk3 usr/lib/libdbusmenu-gtk3.so.4.0.12

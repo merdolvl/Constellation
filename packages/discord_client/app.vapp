@@ -1,0 +1,42 @@
+# StellarOS app manifest of a Linux app (docs/APPS.md): everything the App Center and vivid-run need.
+# Discord for Linux is a small official starter (updater_bootstrap): at the first start it downloads the Discord app
+# itself from Discord into ~/.config/discord and keeps it up to date from then on, as on any Linux system. vivapp takes
+# the starter from Arch Linux's official package, pinned to its SHA-256 here, and the two libraries Discord needs
+# beyond linux-runtime.
+
+# the package
+package=discord-client
+version=1.0.170-1.1
+depends=linux-runtime gpu-drivers
+summary=Discord, chat with text, voice and video: Discord's own Linux app. It downloads itself from Discord at its first start (about 100 MB). Drawn with the GPU when there is one
+
+# the app
+name=Discord
+description=Discord is a free communication and VoIP platform for real-time text, voice, and video chat.
+category=Internet
+# the app id its windows have (Wayland app_id): the taskbar puts them under this app
+wmclass=discord
+icon=/usr/share/icons/hicolor/256x256/apps/discord.png
+# a window on the desktop through the Wayland bridge (Discord is an Electron app); drawn with the GPU (gpu-drivers,
+# /dev/dri) when the machine has one, else in software. Like Chrome, it refuses its sandbox to root: for the
+# administrator it runs without.
+linux=/usr/bin/discord --ozone-platform=wayland
+linux-root-args=--no-sandbox
+
+# what it may do (the user can switch each off in the App Center): chat and calls, the microphone for voice, saving
+# files; the app itself, its settings and cache live in its own folder in the home folder, its certificate store
+# (Electron's NSS database) in .pki or .local/share/pki
+permissions=network microphone downloads
+data=.config/discord .pki .local/share/pki
+
+# the vendor's files
+download=pkg discord 1:1.0.170-1 x86_64 fd7e90207be51c32bbab168b49a5d0dcfc5729cea350b2a5e99a8267813f0319
+download=pkg libxss 1.2.5-1 x86_64 79fd8fc47e77f479e6e4229a6957f26a6dd549bac7e047bafecdcaf5fde58889
+download=pkg libnotify 0.8.9-1 x86_64 712849867684044e655951aa27f5b1894c6d2b134f2cba1d90b8c57243c344b7
+take=discord usr/bin/discord
+take=discord usr/share/discord
+take=discord usr/share/icons/hicolor/256x256/apps/discord.png
+take=libxss usr/lib/libXss.so.1
+take=libxss usr/lib/libXss.so.1.0.0
+take=libnotify usr/lib/libnotify.so.4
+take=libnotify usr/lib/libnotify.so.4.0.0

@@ -1,0 +1,3 @@
+# Who looks after which package: GitHub asks them to review every change, and the package's page shows them.
+# The last matching line counts. Add a line for a package you look after:  /packages/<id>/ @your-name
+* @merdolvl
