@@ -13,7 +13,7 @@ There is nothing to set up. The App Center and `star` fetch the list from Conste
 ```sh
 sudo star -Sy            # refresh the list (the App Center's "Refresh" button)
 star -Ss browser         # search it
-sudo star -S netsurf     # install a package
+sudo star -S notes       # install a package
 sudo star -Syu           # update everything
 ```
 
@@ -40,5 +40,5 @@ python3 -m http.server --directory _site --bind 127.0.0.1 8000     # then open h
 
 ## Licences
 
-Each package keeps the licence of what it holds. NetSurf is GPL-2.0, for example, and the Linux apps only name the
-vendor's own files. The vendor's files are never in this repository.
+Each package keeps the licence of what it holds. The Linux apps only name the vendor's own files: those are never in
+this repository. A program under the GPL is published here only together with its source code.

@@ -67,8 +67,12 @@ Five things:
 - data files in `res/`, if it has any.
 
 Constellation cannot build StellarOS programs yet. The folder holds the program built with StellarOS's tools, and
-`source=` in `package.conf` must point at the source code it was built from. The Calculator, Mines, Notes and NetSurf
-come this way.
+`source=` in `package.conf` points at the source code it was built from: a program from the community is not merged
+without it. The Calculator, Mines and Notes come this way; they are StellarOS's own apps, whose source code is not
+public yet.
+
+A program that uses code under the GPL (or another licence that asks for it) can only be published together with its
+source code, so `source=` must lead to all of it.
 
 ### A system package
 
@@ -86,12 +90,11 @@ example, `linux_runtime` takes Arch Linux's packages for the libraries Linux pro
 | `category` | `Games`, `Internet`, `Multimedia`, `Music`, `Office`, `System`, `Utilities`, `Graphics`, `Development` or `Education`. Required. |
 | `depends` | Other packages it needs, separated by spaces. They must be in Constellation. |
 | `sources` | A recipe in the folder: what `star` downloads when it installs the package. |
-| `source` | Where the source code is (`https://...`). Required for a program built for StellarOS. |
+| `source` | Where the source code is (`https://...`). Needed for a program built for StellarOS. |
 
 ## app.vapp
 
-The manifest of the app, the same file StellarOS's own apps have. These are the keys most packages need. StellarOS's
-[docs/APPS.md](https://github.com/merdolvl/VividOS/blob/main/docs/APPS.md) describes all of them.
+The manifest of the app, the same file StellarOS's own apps have. These are the keys most packages need.
 
 | Key | Meaning |
 |---|---|

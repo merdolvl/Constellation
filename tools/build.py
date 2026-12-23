@@ -357,8 +357,6 @@ def check_package(p, probs):
                 probs.error(w, "permissions: StellarOS does not know '%s' (%s)" % (perm, ", ".join(PERMISSIONS)))
     if p.app and p.exec and ("/" in p.exec or p.exec.startswith(".")):
         probs.error(w, "exec=%s must be a file in the package's folder" % p.exec)
-    if p.kind == "app" and not p.source.startswith("https://"):
-        probs.error(w, "a program built for StellarOS needs source=https://... in package.conf: where its source code is")
     if p.source and not p.source.startswith("https://"):
         probs.error(w, "source= must be an https:// address")
     p.hosts = check_recipe(w, p.recipe.decode("utf-8", "replace"), probs) if p.recipe is not None else []
@@ -443,13 +441,46 @@ LOGO = ('<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22
         '<circle cx="27" cy="6" r="2.4"/><circle cx="24" cy="25" r="1.8"/></svg>')
 
 
+# The StellarOS family on the start page: (name, its name before December 2026, what it is - trusted HTML)
+FAMILY = [
+    ("StellarOS", "VividOS", "stellaros",
+     "The operating system: its own kernel, drivers, file systems and network. It runs Linux programs too."),
+    ("StellarDesk", "VividDesk", "stellardesk",
+     "The desktop: windows, panel, start menu and lock screen, and the toolkit StellarOS's own apps are made with."),
+    ("Nebula", "VivLand", "nebula",
+     "The graphics layer, and the Wayland bridge that shows Linux programs such as Chrome, Discord and Spotify."),
+    ("Blackhole", "Vivid Subsystem for Windows", "blackhole",
+     "Windows programs on StellarOS. Planned, not built yet."),
+    ("star", "vivapp", "star",
+     "The package manager in the terminal: <code>sudo star -S <em>name</em></code> installs a package from here."),
+    ("Constellation", "", "constellation",
+     "This website: the package repository that <code>star</code> and the App Center read, with a page for every "
+     "package."),
+]
+
+# a few stars and the lines between them, behind the start page's title
+SKY = ('<svg class="sky" viewBox="0 0 420 300" aria-hidden="true" focusable="false">'
+       '<g class="sky-lines" fill="none" stroke-linecap="round">'
+       '<path d="M40 230 L120 150 L205 178 L290 80 L380 52 M205 178 L262 262 L352 214 L290 80"/></g>'
+       '<g class="sky-stars">'
+       '<circle cx="40" cy="230" r="4"/><circle cx="120" cy="150" r="6"/><circle cx="205" cy="178" r="4.5"/>'
+       '<circle cx="290" cy="80" r="7"/><circle cx="380" cy="52" r="4.5"/><circle cx="262" cy="262" r="3.5"/>'
+       '<circle cx="352" cy="214" r="5"/></g>'
+       '<g class="sky-dust"><circle cx="70" cy="60" r="1.4"/><circle cx="160" cy="40" r="1"/>'
+       '<circle cx="330" cy="140" r="1.2"/><circle cx="400" cy="280" r="1"/><circle cx="20" cy="120" r="1"/>'
+       '<circle cx="230" cy="20" r="1.3"/><circle cx="150" cy="270" r="1.1"/></g></svg>')
+
+
 def page(title, body, depth, ctx, description="", active="", up=None):
     up = "../" * depth if up is None else up
-    nav = [("", "Apps", "apps"), ("submit/", "Add a package", "submit"), ("about/", "How it works", "about")]
+    home = up or "./"
+    nav = [("", "Apps", "apps"), ("#family", "StellarOS", "family"), ("submit/", "Add a package", "submit"),
+           ("about/", "How it works", "about")]
     links = "".join('<a href="%s%s"%s>%s</a>' % (up, href, ' aria-current="page"' if key == active else "", E(text))
                     for href, text, key in nav)
     links += '<a href="%s">GitHub</a>' % E(ctx["repo"])
-    full_title = "Constellation" if not title else "%s - Constellation" % title
+    full_title = "Constellation - apps for StellarOS" if not title else "%s - Constellation" % title
+    names = " ".join('<a href="%s#family">%s</a>' % (up, E(n)) for n, _, _, _ in FAMILY)
     return """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -457,6 +488,7 @@ def page(title, body, depth, ctx, description="", active="", up=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title>
 <meta name="description" content="%s">
+<meta name="theme-color" content="#070b18">
 <link rel="icon" href="%sfavicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="%sstyle.css">
 </head>
@@ -471,16 +503,46 @@ def page(title, body, depth, ctx, description="", active="", up=None):
 <main id="main" class="wrap">
 %s
 </main>
-<footer class="wrap foot">
-  <p>Constellation is the package repository of StellarOS. Anyone can add a package: through a pull request on
-  <a href="%s">GitHub</a>, which is checked and reviewed before it goes live.</p>
-  <p class="muted">%d packages &middot; built from commit %s</p>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-about">
+      <a class="brand" href="%s">%s<span>Constellation</span></a>
+      <p>The package repository and app website of StellarOS. Anyone can add a package with a pull request on
+      GitHub: it is checked straight away and reviewed before it goes live.</p>
+    </div>
+    <nav class="foot-links" aria-label="More">
+      <a href="%s">Apps</a><a href="%ssubmit/">Add a package</a><a href="%sabout/">How it works</a>
+      <a href="%s">GitHub</a><a href="%s/issues">Report a problem</a>
+    </nav>
+  </div>
+  <div class="wrap foot-base">
+    <p class="foot-names">%s</p>
+    <p class="muted">%d packages &middot; built from commit <code>%s</code></p>
+  </div>
 </footer>
 <script src="%sconstellation.js"></script>
 </body>
 </html>
-""" % (E(full_title), E(description or "Apps and packages for StellarOS."), up, up, up or "./", LOGO, links, body,
-       E(ctx["repo"]), ctx["count"], E(ctx["commit"]), up)
+""" % (E(full_title), E(description or "Constellation: apps and packages for StellarOS."), up, up, home, LOGO, links,
+       body, home, LOGO, home, up, up, E(ctx["repo"]), E(ctx["repo"]), names, ctx["count"], E(ctx["commit"]), up)
+
+
+def family_html():
+    tiles = []
+    for name, before, key, what in FAMILY:
+        was = ('<p class="was">formerly <span>%s</span></p>' % E(before)) if before else '<p class="was was-new">new</p>'
+        tiles.append('<li class="fam fam-%s"><span class="orb" aria-hidden="true"></span><h3>%s</h3>%s<p>%s</p></li>'
+                     % (key, E(name), was, what))
+    return """
+<section class="family" id="family" aria-labelledby="family-h">
+  <div class="sec-head">
+    <h2 id="family-h">The StellarOS family</h2>
+    <p class="muted">VividOS is now StellarOS, and its parts got new names too. The old ones stay beside them here.</p>
+  </div>
+  <ul class="fam-grid">
+%s
+  </ul>
+</section>""" % "\n".join(tiles)
 
 
 def icon_html(p, up, cls="icon"):
@@ -509,24 +571,51 @@ def index_page(pkgs, ctx):
         '<button type="button" class="chip" data-category="%s" aria-pressed="false">%s <span class="n">%d</span></button>'
         % (E(c), E(c), sum(1 for p in pkgs if p.category == c)) for c in cats)
     cards = "\n".join(card(p, "") for p in sorted(pkgs, key=lambda p: (p.title.lower(), p.name)))
+    napps = sum(1 for p in pkgs if p.app)
     body = """
 <section class="hero">
-  <h1>Apps for StellarOS</h1>
-  <p class="lead">Every package here installs with one click in StellarOS's <strong>App Center</strong>, or in the
-  terminal with <code>sudo star -S <em>name</em></code>. StellarOS fetches this list itself: there is nothing to
-  download from this page.</p>
+  <div class="hero-text">
+    <p class="eyebrow">The app store of StellarOS</p>
+    <h1>Constellation</h1>
+    <p class="lead">Apps and packages for StellarOS. Each one installs with one click in the <strong>App
+    Center</strong>, or with <code>sudo star -S <em>name</em></code> in the terminal. StellarOS fetches this list by
+    itself: there is nothing to download from this page.</p>
+    <p class="actions"><a class="btn" href="#apps">Browse the apps</a><a class="btn btn-ghost" href="submit/">Add a
+    package</a></p>
+    <ul class="stats" aria-label="In numbers">
+      <li><b>%d</b> packages</li><li><b>%d</b> apps</li><li><b>%d</b> categories</li>
+    </ul>
+  </div>
+  %s
 </section>
-<section class="finder" aria-label="Find a package">
-  <label class="sr" for="q">Search the packages</label>
-  <input id="q" type="search" placeholder="Search %d packages - name, what it does ..." autocomplete="off" spellcheck="false">
-  <div class="chips" role="group" aria-label="Category">%s</div>
-  <p id="count" class="muted" aria-live="polite">%d packages</p>
-</section>
-<section class="grid" id="grid">
 %s
+<section class="apps" id="apps" aria-labelledby="apps-h">
+  <div class="sec-head">
+    <h2 id="apps-h">Apps and packages</h2>
+    <p class="muted">Press <kbd>/</kbd> to search.</p>
+  </div>
+  <div class="finder">
+    <label class="sr" for="q">Search the packages</label>
+    <input id="q" type="search" placeholder="Search %d packages - name, what it does ..." autocomplete="off" spellcheck="false">
+    <div class="chips" role="group" aria-label="Category">%s</div>
+    <p id="count" class="muted" aria-live="polite">%d packages</p>
+  </div>
+  <div class="grid" id="grid">
+%s
+  </div>
+  <p id="empty" class="empty" hidden>No package matches. <a href="submit/">Add it to Constellation</a>?</p>
 </section>
-<p id="empty" class="empty" hidden>No package matches. <a href="submit/">Add it to Constellation</a>?</p>
-""" % (len(pkgs), chips, len(pkgs), cards)
+<section class="steps" aria-labelledby="steps-h">
+  <h2 id="steps-h">Install an app in StellarOS</h2>
+  <ol class="step-list">
+    <li><b>Open the App Center</b><span>It is in the start menu.</span></li>
+    <li><b>Press Refresh</b><span>StellarOS fetches the newest list from Constellation.</span></li>
+    <li><b>Press Install</b><span><code>star</code> downloads the package, checks its SHA-256 and installs it.</span></li>
+  </ol>
+  <p class="muted">In the terminal: <code>sudo star -Sy</code> refreshes the list, <code>sudo star -S <em>name</em></code>
+  installs, <code>sudo star -Syu</code> updates everything.</p>
+</section>
+""" % (len(pkgs), napps, len(cats), SKY, family_html(), len(pkgs), chips, len(pkgs), cards)
     return page("", body, 0, ctx, active="apps")
 
 
@@ -562,6 +651,8 @@ def package_page(p, by_name, rdeps, ctx):
     rows.append(("SHA-256", '<code class="hash">%s</code>' % E(p.sha256)))
     if p.source:
         rows.append(("Source code", '<a href="%s">%s</a>' % (E(p.source), E(p.source))))
+    elif p.kind == "app":
+        rows.append(("Source code", '<span class="muted">not public</span>'))
     rows.append(("Package files", '<a href="%s/tree/%s/packages/%s">packages/%s on GitHub</a>'
                  % (E(ctx["repo"]), E(ctx["branch"]), E(q(p.id)), E(p.id))))
     if ctx["owners"]:

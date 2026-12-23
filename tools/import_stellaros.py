@@ -7,8 +7,9 @@ Copies StellarOS's own packages into Constellation:
 StellarOS's packages/<id>/ folders are built in its own repository (make -C kernel builds the programs). This takes
 what Constellation needs of each one that StellarOS's tools/build/mkrepo.sh would put into the App Center:
 package.conf, app.vapp, icon.png, the program (exec= in app.vapp), res/ and root/. A recipe outside the folder
-(sources=../../tools/linux/runtime.lock) is copied into the folder and sources= changed to its name. A program built
-for StellarOS gets source= (its folder in the StellarOS repository), which Constellation requires.
+(sources=../../tools/linux/runtime.lock) is copied into the folder and sources= changed to its name. With
+--source-url (a public StellarOS repository) a program built for StellarOS gets source=, its folder there; a source=
+set in Constellation's copy stays. The packages in SKIP are left out.
 
 Without --update a folder that is in Constellation already is left alone; with it, its files are copied over (files
 that are no longer in StellarOS are not deleted: do that by hand, git shows them).
@@ -16,6 +17,12 @@ that are no longer in StellarOS are not deleted: do that by hand, git shows them
 import argparse, os, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# StellarOS packages that are not published here, and why
+SKIP = {
+    "netsurf_browser": "NetSurf is GPL-2.0: it can be published only together with its source code (StellarOS's "
+                       "NetSurf port), and that is not public yet",
+}
 
 
 def conf(lines, key):
@@ -44,8 +51,8 @@ def main():
     ap = argparse.ArgumentParser(description="Copy StellarOS's own packages into Constellation.")
     ap.add_argument("stellaros", help="the StellarOS checkout (the folder with packages/ and tools/)")
     ap.add_argument("--update", action="store_true", help="copy over packages that are in Constellation already")
-    ap.add_argument("--source-url", default="https://github.com/merdolvl/VividOS",
-                    help="the StellarOS repository's address, for source=")
+    ap.add_argument("--source-url", default="",
+                    help="the public StellarOS repository's address: programs built for StellarOS get source=")
     a = ap.parse_args()
     src_root = os.path.join(os.path.abspath(a.stellaros), "packages")
     if not os.path.isdir(src_root):
@@ -55,6 +62,9 @@ def main():
     for pid in sorted(os.listdir(src_root)):
         s = os.path.join(src_root, pid)
         if not os.path.isdir(s):
+            continue
+        if pid in SKIP:
+            print("skip %s: %s" % (pid, SKIP[pid]))
             continue
         vapp, pconf = read_lines(os.path.join(s, "app.vapp")), read_lines(os.path.join(s, "package.conf"))
         linux = conf(vapp, "linux")
@@ -87,15 +97,13 @@ def main():
                     shutil.copy2(rec, os.path.join(d, os.path.basename(rec)))
                     line = "sources=" + os.path.basename(rec)
                 out.append(line)
-            if vapp and not linux and not conf(pconf, "source"):
+            source = kept_source or (("%s/tree/main/packages/%s" % (a.source_url.rstrip("/"), pid))
+                                     if a.source_url else "")
+            if vapp and not linux and not conf(pconf, "source") and source:
                 while out and out[-1] == "":
                     out.pop()
-                if kept_source:
-                    out += ["# where the program's source code is (Constellation shows it on the package's page)",
-                            "source=" + kept_source, ""]
-                else:
-                    out += ["# where the program's source code is (Constellation shows it on the package's page)",
-                            "source=%s/tree/main/packages/%s" % (a.source_url.rstrip("/"), pid), ""]
+                out += ["# where the program's source code is (Constellation shows it on the package's page)",
+                        "source=" + source, ""]
             with open(os.path.join(d, "package.conf"), "w", encoding="utf-8") as f:
                 f.write("\n".join(out))
         print("took %s" % pid)
